@@ -31,7 +31,6 @@
             color: #0f0f12;
             border-color: transparent;
         }
-        /* Estilo de libro empastado para la portada */
         .book-cover {
             position: relative;
             background: linear-gradient(145deg, #2b1119 0%, #160a0e 55%, #0f090c 100%);
@@ -80,11 +79,11 @@
                 </p>
 
                 <div class="pt-4">
-                    <button onclick="openEncyclopedia()" class="gold-btn px-7 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-lg hover:opacity-95 transition">
+                    <button id="openBookBtn" type="button" class="gold-btn px-7 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-lg hover:opacity-95 transition">
                         Abrir Enciclopedia
                     </button>
                 </div>
-                <button id="installBookBtn" onclick="triggerBookInstall()" class="hidden px-4 py-2 rounded-xl bg-zinc-950/85 border border-[#f0c850]/50 text-[11px] font-bold text-[#f0c850] hover:bg-zinc-900 transition">
+                <button id="installBookBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-zinc-950/85 border border-[#f0c850]/50 text-[11px] font-bold text-[#f0c850] hover:bg-zinc-900 transition">
                     Instalar como App (Libro)
                 </button>
             </div>
@@ -93,46 +92,41 @@
 
     <!-- Aplicación Principal -->
     <div id="appShell" class="hidden min-h-screen flex flex-col">
-        <!-- Barra superior de navegación -->
         <header class="sticky top-0 z-30 bg-[#0f0f12]/95 backdrop-blur border-b border-[#d4af37]/25 px-3 py-2.5">
             <div class="max-w-3xl mx-auto flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                    <button onclick="showCover()" class="text-xs font-bold text-[#f0c850] hover:underline">
+                    <button id="backCoverBtn" type="button" class="text-xs font-bold text-[#f0c850] hover:underline">
                         ← Portada
                     </button>
                     <div class="flex items-center gap-2">
-                        <button id="installBookHeaderBtn" onclick="triggerBookInstall()" class="hidden px-2.5 py-1 rounded-lg gold-btn text-[11px] font-extrabold">
+                        <button id="installBookHeaderBtn" type="button" class="hidden px-2.5 py-1 rounded-lg gold-btn text-[11px] font-extrabold">
                             Instalar App
                         </button>
                         <span class="text-xs font-extrabold text-white truncate">Bartender Integral · Willian Campos</span>
                     </div>
                 </div>
                 <nav class="flex gap-1.5 overflow-x-auto pb-1">
-                    <button data-tab="book" onclick="switchTab('book')" class="tab-btn active shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                    <button type="button" data-tab="book" class="tab-btn active shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
                         Enciclopedia
                     </button>
-                    <button data-tab="recipes" onclick="openRecipesSection()" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                    <button type="button" data-tab="recipes" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
                         Recetario
                     </button>
-                    <button data-tab="bar" onclick="openBarSection()" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                    <button type="button" data-tab="bar" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
                         Servicio de bar
                     </button>
-                    <button data-tab="dining" onclick="openDiningSection()" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                    <button type="button" data-tab="dining" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
                         Servicio de comedor
                     </button>
-                    <button data-tab="calc" onclick="switchTab('calc')" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                    <button type="button" data-tab="calc" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
                         Calculadora
                     </button>
                 </nav>
             </div>
         </header>
 
-        <!-- Contenido principal -->
         <main class="max-w-3xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
-
-            <!-- Vista: Enciclopedia / Lector de Capítulos -->
             <section id="tab-book" class="space-y-4">
-                <!-- Introducción e Índice rápido -->
                 <div class="luxury-card rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[11px] uppercase tracking-wider font-extrabold text-[#f0c850]">Índice de Contenidos</span>
@@ -141,21 +135,18 @@
                     <div id="chapterPills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
                 </div>
 
-                <!-- Tarjeta del capítulo activo -->
                 <article id="chapterContent" class="luxury-card rounded-2xl p-5 space-y-4"></article>
 
-                <!-- Controles Anterior / Siguiente -->
                 <div class="grid grid-cols-2 gap-3">
-                    <button id="prevChapterBtn" onclick="stepChapter(-1)" class="py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-zinc-200 disabled:opacity-40">
+                    <button id="prevChapterBtn" type="button" class="py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-zinc-200 disabled:opacity-40">
                         ← Anterior
                     </button>
-                    <button id="nextChapterBtn" onclick="stepChapter(1)" class="gold-btn py-3 rounded-xl text-xs font-extrabold disabled:opacity-40">
+                    <button id="nextChapterBtn" type="button" class="gold-btn py-3 rounded-xl text-xs font-extrabold disabled:opacity-40">
                         Siguiente →
                     </button>
                 </div>
             </section>
 
-            <!-- Vista: Calculadora de Combinación de Licor (oz y g) -->
             <section id="tab-calc" class="hidden space-y-4">
                 <div class="luxury-card rounded-2xl p-5 space-y-4">
                     <div>
@@ -169,7 +160,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Perfil de referencia</label>
-                            <select id="calcProfile" onchange="updateCalcResults()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                            <select id="calcProfile" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
                                 <option value="28">Moderado general (hasta 28 g / 2 uds)</option>
                                 <option value="14">Conservador (hasta 14 g / 1 ud)</option>
                                 <option value="42">Evento extendido (hasta 42 g / 3 uds)</option>
@@ -177,7 +168,7 @@
                         </div>
                         <div>
                             <label class="text-[11px] text-zinc-400 block mb-1">Copas / Batch</label>
-                            <input id="calcServings" type="number" min="1" value="1" oninput="updateCalcResults()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                            <input id="calcServings" type="number" min="1" value="1" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
                         </div>
                     </div>
 
@@ -188,13 +179,12 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="addCalcIngredient()" class="gold-btn py-2.5 rounded-xl text-xs font-extrabold">+ Agregar ingrediente</button>
-                        <button onclick="clearCalcIngredients()" class="bg-zinc-900 border border-zinc-700 text-zinc-200 py-2.5 rounded-xl text-xs font-bold">Limpiar mezcla</button>
+                        <button id="addIngBtn" type="button" class="gold-btn py-2.5 rounded-xl text-xs font-extrabold">+ Agregar ingrediente</button>
+                        <button id="clearIngBtn" type="button" class="bg-zinc-900 border border-zinc-700 text-zinc-200 py-2.5 rounded-xl text-xs font-bold">Limpiar mezcla</button>
                     </div>
 
                     <div id="calcIngList" class="space-y-2 text-xs"></div>
 
-                    <!-- Resultados con alto contraste -->
                     <div class="bg-zinc-950 border border-[#d4af37]/35 rounded-2xl p-4 space-y-2 text-sm text-zinc-100">
                         <div class="flex justify-between gap-2">
                             <span class="text-zinc-300">Graduación final (sin dilución extra):</span>
@@ -217,13 +207,11 @@
                         </p>
                     </div>
 
-                    <!-- Nota aclaratoria sobre grados vs gramos -->
                     <div class="bg-zinc-900/90 border border-zinc-700 rounded-xl p-3 text-xs text-zinc-300 leading-relaxed">
-                        <strong class="text-[#f0c850]">Nota aclaratoria:</strong> La tolerancia al alcohol <strong>no se mide en grados (%)</strong>, sino en <strong>gramos de etanol puro (g)</strong> o unidades estándar. Una bebida puede tener 40% de grado alcohólico, pero la cantidad de etanol que ingieres depende de cuántas onzas (oz) sirvas. Referencia orientativa: <strong>1 unidad estándar ≈ 14 g de etanol</strong> (equivalente aprox. a 1.5 oz de destilado de 40%).
+                        <strong class="text-[#f0c850]">Nota aclaratoria:</strong> La tolerancia al alcohol <strong>no se mide en grados (%)</strong>, sino en <strong>gramos de etanol puro (g)</strong> o unidades estándar. Referencia orientativa: <strong>1 unidad estándar ≈ 14 g de etanol</strong>.
                     </div>
                 </div>
             </section>
-
         </main>
     </div>
 
@@ -263,32 +251,30 @@
 
         const CHAPTERS = [
             {
-                id: 'intro',
-                num: 'Intro',
-                title: 'Introducción y Perfil del Bartender Integral',
-                tag: 'Inicio',
-                html: `
-                    <p class="text-sm text-zinc-200 leading-relaxed">
-                        Esta enciclopedia digital está diseñada para formar <strong>Bartenders Integrales</strong>: profesionales capaces de dominar tanto la <strong>barra (coctelería, destilados, cristalería y técnica)</strong> como el <strong>servicio de comedor y sala (mesonero)</strong> con un estándar de hospitalidad profesional.
-                    </p>
-                    <p class="text-sm text-zinc-200 leading-relaxed">
-                        En eventos privados, barras móviles, restaurantes y hoteles modernos, un profesional integral multiplica su valor operativo porque entiende el ritmo completo del invitado desde que llega a la mesa hasta el cierre de la cuenta.
-                    </p>
-                `
+                id: 'intro', num: 'Intro', title: 'Introducción y Perfil del Bartender Integral', tag: 'Inicio',
+                html: `<p class="text-sm text-zinc-200 leading-relaxed">Esta enciclopedia digital está diseñada para formar <strong>Bartenders Integrales</strong>: profesionales capaces de dominar tanto la <strong>barra</strong> como el <strong>servicio de comedor y sala</strong> con un estándar de hospitalidad profesional.</p>`
             },
             {
-                id: 'cap1',
-                num: 'Cap. 01',
-                title: 'Historia de la Coctelería',
-                tag: 'Historia',
-                html: `
-                    <p class="text-sm text-zinc-200 leading-relaxed">
-                        La coctelería moderna nace en el siglo XIX, cuando las boticas y tabernas comenzaron a combinar destilados con agua, azúcar y amargos (<em>bitters</em>) para suavizar el alcohol y crear bebidas equilibradas.
-                    </p>
-                    <p class="text-sm text-zinc-200 leading-relaxed">
-                        <strong class="text-[#f0c850]">¿Qué significa cóctel o "cola de gallo"?</strong> La palabra inglesa <em>cocktail</em> significa literalmente <strong>"cola de gallo"</strong>. Una de las leyendas más difundidas cuenta que en el siglo XVIII, en el puerto de Campeche (México), un tabernero mezclaba bebidas con una raíz larga parecida a la cola de un gallo (<em>cola de gallo</em>), y los marineros ingleses tradujeron la expresión como <em>cocktail</em>. Otras versiones históricas lo relacionan con los adornos de plumas en copas festivas y las mezclas coloridas de la época.
-                    </p>
-                `
+                id: 'cap1', num: 'Cap. 01', title: 'Historia de la Coctelería', tag: 'Historia',
+                html: `<p class="text-sm text-zinc-200 leading-relaxed">La palabra inglesa <em>cocktail</em> significa literalmente <strong>"cola de gallo"</strong>. Una de las leyendas más difundidas la vincula a mezclas y adornos en puertos y tabernas de los siglos XVIII y XIX.</p>`
             },
             {
-            
+                id: 'cap2', num: 'Cap. 02', title: 'Tipos y Familias de Cócteles', tag: 'Teoría',
+                html: `<ul class="space-y-2 text-sm text-zinc-200 list-disc pl-5"><li><strong>Aperitivos:</strong> secos o amargos.</li><li><strong>Digestivos:</strong> cremosos o intensos.</li><li><strong>Highball / Collins:</strong> largos y frescos.</li><li><strong>Sour:</strong> destilado, cítrico y dulzor.</li><li><strong>Stirred:</strong> removidos y fríos.</li></ul>`
+            },
+            { id: 'recetas', num: 'Cap. 03', title: 'Recetario Clásico (30 Cócteles)', tag: 'Recetario', isRecipes: true },
+            {
+                id: 'bar', num: 'Cap. 04', title: 'Servicio de Bar (Cristalería y Herramientas)', tag: 'Barra',
+                html: `<ul class="space-y-1.5 text-sm text-zinc-200 list-disc pl-5"><li><strong>Jigger, strainer, colador fino, bar spoon y muddler.</strong></li><li><strong>Shakers:</strong> Boston, Cobbler (3 piezas) y French.</li><li><strong>Cristalería:</strong> Martini/Coupé, Old Fashioned, Highball, Huracán y Globo.</li></ul>`
+            },
+            {
+                id: 'comedor', num: 'Cap. 05', title: 'Servicio de Comedor y Sala', tag: 'Comedor',
+                html: `<ul class="space-y-2 text-sm text-zinc-200 list-disc pl-5"><li><strong>Mise en place de sala y montaje de mesa.</strong></li><li><strong>Manejo de bandeja y secuencia de tiempos.</strong></li><li><strong>Servicios:</strong> Americano, Inglés, Francés y Gueridón.</li></ul>`
+            },
+            {
+                id: 'cap6', num: 'Cap. 06', title: 'Destilados y Campo Laboral del Bartender Integral', tag: 'Carrera',
+                html: `<p class="text-sm text-zinc-200 leading-relaxed">Ron, ginebra, vodka, tequila, mezcal, whisky y brandy. El bartender integral combina salario/propinas en sala o barra con alto margen en eventos privados.</p>`
+            },
+            {
+                id: 'glosario', num: 'Glosario', title: 'Glosario de Términos de Barra y Comedor', tag: 'Glosario',
+                html: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-200"><div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3"><strong class="text-[#f0c850] block">Batch</strong><p class="text-xs text-zinc-300 mt-1">Mezcla previa para agilizar
