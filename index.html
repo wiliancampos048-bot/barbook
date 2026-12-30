@@ -1,1 +1,294 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia Virtual de Formación a Bartender Integrales</title>
+    <meta name="theme-color" content="#160a0e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BarBook">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #0f0f12;
+            color: #f4f4f5;
+        }
+        .luxury-card {
+            background: linear-gradient(155deg, #1b1b22 0%, #141419 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #f0c850 0%, #d4af37 55%, #b39024 100%);
+            color: #0f0f12;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f0c850 0%, #d4af37 55%, #b39024 100%);
+            color: #0f0f12;
+            border-color: transparent;
+        }
+        /* Estilo de libro empastado para la portada */
+        .book-cover {
+            position: relative;
+            background: linear-gradient(145deg, #2b1119 0%, #160a0e 55%, #0f090c 100%);
+            border: 2px solid #d4af37;
+            border-radius: 6px 20px 20px 6px;
+            box-shadow:
+                -10px 0 0 #0a0507,
+                -12px 0 0 #b39024,
+                0 24px 50px rgba(0, 0, 0, 0.75),
+                inset 16px 0 28px rgba(0, 0, 0, 0.55);
+        }
+        .book-spine {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 18px;
+            background: linear-gradient(90deg, #0b0507 0%, #3a1822 45%, #160a0e 100%);
+            border-right: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 4px 0 0 4px;
+        }
+        .book-inner-frame {
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 4px 12px 12px 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
 
+    <!-- Portada tipo libro -->
+    <div id="coverScreen" class="min-h-screen flex items-center justify-center px-6 py-10 bg-gradient-to-b from-[#1a0d12] via-[#0f0f12] to-[#0f0f12]">
+        <div class="book-cover max-w-sm w-full min-h-[480px] p-6 pl-9 flex flex-col justify-between text-center">
+            <div class="book-spine" aria-hidden="true"></div>
+
+            <div class="book-inner-frame flex-1 px-5 py-10 flex flex-col items-center justify-center space-y-6">
+                <div class="w-16 h-px bg-gradient-to-r from-transparent via-[#f0c850] to-transparent"></div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight tracking-tight">
+                    Enciclopedia Virtual de Formación a Bartender Integrales
+                </h1>
+
+                <div class="w-12 h-px bg-gradient-to-r from-transparent via-[#f0c850] to-transparent"></div>
+
+                <p class="text-sm sm:text-base font-semibold text-[#f0c850] tracking-wide">
+                    Autor: Willian Campos
+                </p>
+
+                <div class="pt-4">
+                    <button onclick="openEncyclopedia()" class="gold-btn px-7 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-lg hover:opacity-95 transition">
+                        Abrir Enciclopedia
+                    </button>
+                </div>
+                <button id="installBookBtn" onclick="triggerBookInstall()" class="hidden px-4 py-2 rounded-xl bg-zinc-950/85 border border-[#f0c850]/50 text-[11px] font-bold text-[#f0c850] hover:bg-zinc-900 transition">
+                    Instalar como App (Libro)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicación Principal -->
+    <div id="appShell" class="hidden min-h-screen flex flex-col">
+        <!-- Barra superior de navegación -->
+        <header class="sticky top-0 z-30 bg-[#0f0f12]/95 backdrop-blur border-b border-[#d4af37]/25 px-3 py-2.5">
+            <div class="max-w-3xl mx-auto flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="showCover()" class="text-xs font-bold text-[#f0c850] hover:underline">
+                        ← Portada
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button id="installBookHeaderBtn" onclick="triggerBookInstall()" class="hidden px-2.5 py-1 rounded-lg gold-btn text-[11px] font-extrabold">
+                            Instalar App
+                        </button>
+                        <span class="text-xs font-extrabold text-white truncate">Bartender Integral · Willian Campos</span>
+                    </div>
+                </div>
+                <nav class="flex gap-1.5 overflow-x-auto pb-1">
+                    <button data-tab="book" onclick="switchTab('book')" class="tab-btn active shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                        Enciclopedia
+                    </button>
+                    <button data-tab="recipes" onclick="openRecipesSection()" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                        Recetario
+                    </button>
+                    <button data-tab="bar" onclick="openBarSection()" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                        Servicio de bar
+                    </button>
+                    <button data-tab="dining" onclick="openDiningSection()" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                        Servicio de comedor
+                    </button>
+                    <button data-tab="calc" onclick="switchTab('calc')" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200">
+                        Calculadora
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="max-w-3xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+
+            <!-- Vista: Enciclopedia / Lector de Capítulos -->
+            <section id="tab-book" class="space-y-4">
+                <!-- Introducción e Índice rápido -->
+                <div class="luxury-card rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-[#f0c850]">Índice de Contenidos</span>
+                        <span id="chapterCounter" class="text-[11px] font-bold text-zinc-300 bg-zinc-900 px-2.5 py-1 rounded-lg border border-zinc-700">1 / 9</span>
+                    </div>
+                    <div id="chapterPills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+                </div>
+
+                <!-- Tarjeta del capítulo activo -->
+                <article id="chapterContent" class="luxury-card rounded-2xl p-5 space-y-4"></article>
+
+                <!-- Controles Anterior / Siguiente -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="prevChapterBtn" onclick="stepChapter(-1)" class="py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-zinc-200 disabled:opacity-40">
+                        ← Anterior
+                    </button>
+                    <button id="nextChapterBtn" onclick="stepChapter(1)" class="gold-btn py-3 rounded-xl text-xs font-extrabold disabled:opacity-40">
+                        Siguiente →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Vista: Calculadora de Combinación de Licor (oz y g) -->
+            <section id="tab-calc" class="hidden space-y-4">
+                <div class="luxury-card rounded-2xl p-5 space-y-4">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-[#f0c850]">Herramienta de Barra</span>
+                        <h2 class="text-lg font-extrabold text-white mt-0.5">Calculadora de Combinación de Licor y Límite Responsable</h2>
+                        <p class="text-xs text-zinc-300 mt-1">
+                            Evalúa la graduación alcohólica final, los gramos de etanol por copa y las unidades estándar usando <strong>onzas (oz)</strong> y <strong>gramos (g)</strong>.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Perfil de referencia</label>
+                            <select id="calcProfile" onchange="updateCalcResults()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                                <option value="28">Moderado general (hasta 28 g / 2 uds)</option>
+                                <option value="14">Conservador (hasta 14 g / 1 ud)</option>
+                                <option value="42">Evento extendido (hasta 42 g / 3 uds)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-zinc-400 block mb-1">Copas / Batch</label>
+                            <input id="calcServings" type="number" min="1" value="1" oninput="updateCalcResults()" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="ingName" type="text" placeholder="Licor o mixer (ej. Ron)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                        <input id="ingOz" type="number" step="0.25" min="0" placeholder="Onzas por copa (oz)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                        <input id="ingPct" type="number" step="0.1" min="0" max="100" placeholder="Grados % (ej. 40)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="addCalcIngredient()" class="gold-btn py-2.5 rounded-xl text-xs font-extrabold">+ Agregar ingrediente</button>
+                        <button onclick="clearCalcIngredients()" class="bg-zinc-900 border border-zinc-700 text-zinc-200 py-2.5 rounded-xl text-xs font-bold">Limpiar mezcla</button>
+                    </div>
+
+                    <div id="calcIngList" class="space-y-2 text-xs"></div>
+
+                    <!-- Resultados con alto contraste -->
+                    <div class="bg-zinc-950 border border-[#d4af37]/35 rounded-2xl p-4 space-y-2 text-sm text-zinc-100">
+                        <div class="flex justify-between gap-2">
+                            <span class="text-zinc-300">Graduación final (sin dilución extra):</span>
+                            <strong id="resPct" class="text-[#f0c850]">0.0%</strong>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-zinc-300">Volumen por copa:</span>
+                            <strong id="resOz" class="text-white">0.00 oz</strong>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-zinc-300">Volumen total del batch:</span>
+                            <strong id="resBatchOz" class="text-white">0.00 oz</strong>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-zinc-300">Etanol por copa:</span>
+                            <strong id="resGrams" class="text-white">0.0 g (0.0 uds)</strong>
+                        </div>
+                        <p id="resStatus" class="text-xs font-bold pt-2 border-t border-zinc-800 text-emerald-400">
+                            Agrega ingredientes para evaluar la mezcla.
+                        </p>
+                    </div>
+
+                    <!-- Nota aclaratoria sobre grados vs gramos -->
+                    <div class="bg-zinc-900/90 border border-zinc-700 rounded-xl p-3 text-xs text-zinc-300 leading-relaxed">
+                        <strong class="text-[#f0c850]">Nota aclaratoria:</strong> La tolerancia al alcohol <strong>no se mide en grados (%)</strong>, sino en <strong>gramos de etanol puro (g)</strong> o unidades estándar. Una bebida puede tener 40% de grado alcohólico, pero la cantidad de etanol que ingieres depende de cuántas onzas (oz) sirvas. Referencia orientativa: <strong>1 unidad estándar ≈ 14 g de etanol</strong> (equivalente aprox. a 1.5 oz de destilado de 40%).
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const RECIPES = [
+            { name: 'Mojito', family: 'Highball', ingredients: '2 oz ron blanco, 1 oz jugo de limón, 0.75 oz jarabe simple, hierbabuena, soda' },
+            { name: 'Daiquiri Clásico', family: 'Sour', ingredients: '2 oz ron blanco, 1 oz jugo de lima, 0.75 oz jarabe simple' },
+            { name: 'Margarita', family: 'Sour', ingredients: '2 oz tequila blanco, 1 oz triple sec, 1 oz jugo de lima' },
+            { name: 'Whiskey Sour', family: 'Sour', ingredients: '2 oz bourbon, 1 oz jugo de limón, 0.75 oz jarabe simple, clara opcional' },
+            { name: 'Pisco Sour', family: 'Sour', ingredients: '2 oz pisco, 1 oz jugo de limón, 0.75 oz jarabe simple, clara, gotas de amargo' },
+            { name: 'Amaretto Sour', family: 'Sour', ingredients: '1.5 oz amaretto, 0.75 oz bourbon, 1 oz limón, 0.25 oz jarabe' },
+            { name: 'Tom Collins', family: 'Collins', ingredients: '2 oz ginebra, 1 oz jugo de limón, 0.5 oz jarabe simple, soda' },
+            { name: 'Gin Tonic', family: 'Highball', ingredients: '2 oz ginebra, agua tónica bien fría, twist de limón o piel de naranja' },
+            { name: 'Cuba Libre', family: 'Highball', ingredients: '2 oz ron, cola bien fría, 0.5 oz jugo de lima' },
+            { name: 'Paloma', family: 'Highball', ingredients: '2 oz tequila, 0.5 oz lima, soda de toronja, pizca de sal' },
+            { name: 'Moscow Mule', family: 'Highball', ingredients: '2 oz vodka, 0.5 oz jugo de lima, cerveza de jengibre' },
+            { name: 'Dark ’n’ Stormy', family: 'Highball', ingredients: '2 oz ron oscuro, 0.5 oz lima, cerveza de jengibre' },
+            { name: 'Negroni', family: 'Stirred', ingredients: '1 oz ginebra, 1 oz Campari, 1 oz vermut rojo' },
+            { name: 'Old Fashioned', family: 'Stirred', ingredients: '2 oz bourbon o rye, 1 terrón de azúcar o 0.25 oz jarabe, 2 dashes de amargo' },
+            { name: 'Manhattan', family: 'Stirred', ingredients: '2 oz rye whiskey, 1 oz vermut rojo, 2 dashes de amargo' },
+            { name: 'Dry Martini', family: 'Stirred', ingredients: '2.5 oz ginebra, 0.5 oz vermut seco, aceituna o twist de limón' },
+            { name: 'Boulevardier', family: 'Stirred', ingredients: '1.5 oz bourbon, 0.75 oz Campari, 0.75 oz vermut rojo' },
+            { name: 'Espresso Martini', family: 'Estimulante', ingredients: '1.5 oz vodka, 0.75 oz licor de café, 1 oz espresso fresco, 0.25 oz jarabe' },
+            { name: 'Carajillo 43', family: 'Estimulante', ingredients: '1.5 oz Licor 43, 1.5 oz espresso caliente o agitado con hielo' },
+            { name: 'White Russian', family: 'Digestivo', ingredients: '2 oz vodka, 1 oz licor de café, 1 oz crema' },
+            { name: 'Black Russian', family: 'Digestivo', ingredients: '2 oz vodka, 1 oz licor de café' },
+            { name: 'Grasshopper', family: 'Digestivo', ingredients: '1 oz crema de menta verde, 1 oz crema de cacao blanca, 1 oz crema' },
+            { name: 'Piña Colada', family: 'Tropical', ingredients: '2 oz ron blanco, 2 oz crema de coco, 3 oz jugo de piña' },
+            { name: 'Mai Tai', family: 'Tropical', ingredients: '2 oz ron añejo, 0.75 oz lima, 0.5 oz curaçao de naranja, 0.5 oz orgeat' },
+            { name: 'Tequila Sunrise', family: 'Tropical', ingredients: '2 oz tequila, 4 oz jugo de naranja, 0.5 oz granadina' },
+            { name: 'Caipirinha', family: 'Sour', ingredients: '2 oz cachaça, media lima en trozos, 2 cucharaditas de azúcar' },
+            { name: 'Aperol Spritz', family: 'Aperitivo', ingredients: '3 oz prosecco, 2 oz Aperol, 1 oz soda' },
+            { name: 'Mimosa', family: 'Aperitivo', ingredients: '3 oz espumoso seco, 3 oz jugo de naranja fresco' },
+            { name: 'Bloody Mary', family: 'Clásico', ingredients: '1.5 oz vodka, 3 oz jugo de tomate, 0.5 oz limón, salsa inglesa, tabasco, sal y pimienta' },
+            { name: 'Cosmopolitan', family: 'Sour', ingredients: '1.5 oz vodka cítrico, 0.75 oz triple sec, 0.75 oz arándano, 0.5 oz lima' }
+        ];
+
+        const CHAPTERS = [
+            {
+                id: 'intro',
+                num: 'Intro',
+                title: 'Introducción y Perfil del Bartender Integral',
+                tag: 'Inicio',
+                html: `
+                    <p class="text-sm text-zinc-200 leading-relaxed">
+                        Esta enciclopedia digital está diseñada para formar <strong>Bartenders Integrales</strong>: profesionales capaces de dominar tanto la <strong>barra (coctelería, destilados, cristalería y técnica)</strong> como el <strong>servicio de comedor y sala (mesonero)</strong> con un estándar de hospitalidad profesional.
+                    </p>
+                    <p class="text-sm text-zinc-200 leading-relaxed">
+                        En eventos privados, barras móviles, restaurantes y hoteles modernos, un profesional integral multiplica su valor operativo porque entiende el ritmo completo del invitado desde que llega a la mesa hasta el cierre de la cuenta.
+                    </p>
+                `
+            },
+            {
+                id: 'cap1',
+                num: 'Cap. 01',
+                title: 'Historia de la Coctelería',
+                tag: 'Historia',
+                html: `
+                    <p class="text-sm text-zinc-200 leading-relaxed">
+                        La coctelería moderna nace en el siglo XIX, cuando las boticas y tabernas comenzaron a combinar destilados con agua, azúcar y amargos (<em>bitters</em>) para suavizar el alcohol y crear bebidas equilibradas.
+                    </p>
+                    <p class="text-sm text-zinc-200 leading-relaxed">
+                        <strong class="text-[#f0c850]">¿Qué significa cóctel o "cola de gallo"?</strong> La palabra inglesa <em>cocktail</em> significa literalmente <strong>"cola de gallo"</strong>. Una de las leyendas más difundidas cuenta que en el siglo XVIII, en el puerto de Campeche (México), un tabernero mezclaba bebidas con una raíz larga parecida a la cola de un gallo (<em>cola de gallo</em>), y los marineros ingleses tradujeron la expresión como <em>cocktail</em>. Otras versiones históricas lo relacionan con los adornos de plumas en copas festivas y las mezclas coloridas de la época.
+                    </p>
+                `
+            },
+            {
+            
