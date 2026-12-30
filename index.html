@@ -276,4 +276,307 @@
             },
             {
                 id: 'glosario', num: 'Glosario', title: 'Glosario de Términos de Barra y Comedor', tag: 'Glosario',
-                html: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-200"><div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3"><strong class="text-[#f0c850] block">Batch</strong><p class="text-xs text-zinc-300 mt-1">Mezcla previa para agilizar
+                html: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-200"><div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3"><strong class="text-[#f0c850] block">Batch</strong><p class="text-xs text-zinc-300 mt-1">Mezcla previa para agilizar eventos.</p></div><div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3"><strong class="text-[#f0c850] block">Mise en place</strong><p class="text-xs text-zinc-300 mt-1">Preparación previa de estación y sala.</p></div></div>`
+            },
+            {
+                id: 'dedicatoria', num: 'Final', title: 'Dedicatoria', tag: 'Dedicatoria',
+                html: `<div class="text-center py-6 px-3 space-y-4 max-w-xl mx-auto"><p class="text-base text-zinc-100 italic">"A todos los bartenders, mesoneros y apasionados de la hospitalidad."</p><p class="text-sm font-extrabold text-[#f0c850]">— Willian Campos</p></div>`
+            }
+        ];
+
+        let activeChapterIdx = 0;
+        let recipeFilter = 'Todos';
+        let calcIngredients = [];
+
+        function getFilteredRecipes() {
+            if (recipeFilter === 'Todos') return RECIPES;
+            return RECIPES.filter(r => r.family === recipeFilter);
+        }
+
+        function renderChapter() {
+            const chapter = CHAPTERS[activeChapterIdx] || CHAPTERS[0];
+            const counterEl = document.getElementById('chapterCounter');
+            const pillsEl = document.getElementById('chapterPills');
+            const contentEl = document.getElementById('chapterContent');
+            const prevBtn = document.getElementById('prevChapterBtn');
+            const nextBtn = document.getElementById('nextChapterBtn');
+
+            if (counterEl) {
+                counterEl.textContent = `${activeChapterIdx + 1} / ${CHAPTERS.length}`;
+            }
+
+            if (pillsEl) {
+                pillsEl.innerHTML = CHAPTERS.map((ch, idx) => {
+                    const isActive = idx === activeChapterIdx;
+                    return `<button type="button" data-ch-idx="${idx}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isActive ? 'gold-btn border-transparent' : 'bg-zinc-900 border-zinc-700 text-zinc-300 hover:border-[#d4af37]/50'}">${ch.num}</button>`;
+                }).join('');
+
+                pillsEl.querySelectorAll('[data-ch-idx]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        setChapter(Number(btn.dataset.chIdx));
+                    });
+                });
+            }
+
+            if (contentEl) {
+                const headerHtml = `
+                    <div class="space-y-1 pb-3 border-b border-zinc-800">
+                        <span class="text-[11px] uppercase tracking-wider font-extrabold text-[#f0c850]">${chapter.num} · ${chapter.tag}</span>
+                        <h2 class="text-xl font-extrabold text-white">${chapter.title}</h2>
+                    </div>
+                `;
+
+                if (chapter.isRecipes) {
+                    const families = ['Todos', ...Array.from(new Set(RECIPES.map(r => r.family)))];
+                    const filtered = getFilteredRecipes();
+                    contentEl.innerHTML = `
+                        ${headerHtml}
+                        <div class="flex gap-1.5 overflow-x-auto pb-1">
+                            ${families.map(fam => {
+                                const active = fam === recipeFilter;
+                                return `<button type="button" data-rfilter="${fam}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${active ? 'gold-btn border-transparent' : 'bg-zinc-950 border-zinc-700 text-zinc-300'}">${fam}</button>`;
+                            }).join('')}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            ${filtered.map(r => `
+                                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <h3 class="text-sm font-extrabold text-white">${r.name}</h3>
+                                        <span class="text-[10px] font-bold text-[#f0c850] bg-zinc-900 px-2 py-0.5 rounded-lg border border-[#d4af37]/30">${r.family}</span>
+                                    </div>
+                                    <p class="text-xs text-zinc-300 leading-relaxed">${r.ingredients}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    contentEl.querySelectorAll('[data-rfilter]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            recipeFilter = btn.dataset.rfilter;
+                            renderChapter();
+                        });
+                    });
+                } else {
+                    contentEl.innerHTML = `${headerHtml}<div class="pt-1">${chapter.html}</div>`;
+                }
+            }
+
+            if (prevBtn) prevBtn.disabled = activeChapterIdx <= 0;
+            if (nextBtn) nextBtn.disabled = activeChapterIdx >= CHAPTERS.length - 1;
+        }
+
+        function setChapter(idx) {
+            if (idx < 0 || idx >= CHAPTERS.length) return;
+            activeChapterIdx = idx;
+            renderChapter();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCover() {
+            document.getElementById('coverScreen').classList.remove('hidden');
+            document.getElementById('appShell').classList.add('hidden');
+        }
+
+        function openEncyclopedia(targetChapterId) {
+            document.getElementById('coverScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            if (targetChapterId) {
+                const idx = CHAPTERS.findIndex(c => c.id === targetChapterId);
+                if (idx !== -1) activeChapterIdx = idx;
+            }
+            switchTab('book');
+            renderChapter();
+        }
+
+        function switchTab(tab) {
+            const isCalc = tab === 'calc';
+            document.getElementById('tab-book').classList.toggle('hidden', isCalc);
+            document.getElementById('tab-calc').classList.toggle('hidden', !isCalc);
+
+            document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tab);
+            });
+
+            if (!isCalc) {
+                if (tab === 'recipes') {
+                    const idx = CHAPTERS.findIndex(c => c.id === 'recetas');
+                    if (idx !== -1) activeChapterIdx = idx;
+                } else if (tab === 'bar') {
+                    const idx = CHAPTERS.findIndex(c => c.id === 'bar');
+                    if (idx !== -1) activeChapterIdx = idx;
+                } else if (tab === 'dining') {
+                    const idx = CHAPTERS.findIndex(c => c.id === 'comedor');
+                    if (idx !== -1) activeChapterIdx = idx;
+                }
+                renderChapter();
+            }
+        }
+
+        function updateCalcResults() {
+            const listEl = document.getElementById('calcIngList');
+            listEl.innerHTML = calcIngredients.map((item, idx) => `
+                <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2">
+                    <span class="text-white font-semibold truncate">${item.name}</span>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="text-[#f0c850] font-bold">${item.oz.toFixed(2)} oz · ${item.pct}%</span>
+                        <button type="button" data-del="${idx}" class="text-rose-400 font-bold">✕</button>
+                    </div>
+                </div>
+            `).join('');
+            listEl.querySelectorAll('[data-del]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    calcIngredients.splice(Number(btn.dataset.del), 1);
+                    updateCalcResults();
+                });
+            });
+
+            const servings = Math.max(1, parseInt(document.getElementById('calcServings').value, 10) || 1);
+            const maxGrams = parseFloat(document.getElementById('calcProfile').value) || 28;
+            const totalOz = calcIngredients.reduce((s, i) => s + i.oz, 0);
+            const ethanolOz = calcIngredients.reduce((s, i) => s + (i.oz * (i.pct / 100)), 0);
+            const finalPct = totalOz > 0 ? (ethanolOz / totalOz) * 100 : 0;
+            const ethanolGrams = ethanolOz * 29.5735 * 0.789;
+            const units = ethanolGrams / 14;
+
+            document.getElementById('resPct').textContent = `${finalPct.toFixed(1)}%`;
+            document.getElementById('resOz').textContent = `${totalOz.toFixed(2)} oz`;
+            document.getElementById('resBatchOz').textContent = `${(totalOz * servings).toFixed(2)} oz`;
+            document.getElementById('resGrams').textContent = `${ethanolGrams.toFixed(1)} g (${units.toFixed(1)} uds)`;
+
+            const statusEl = document.getElementById('resStatus');
+            if (totalOz === 0) {
+                statusEl.textContent = 'Agrega ingredientes para evaluar la mezcla.';
+                statusEl.className = 'text-xs font-bold pt-2 border-t border-zinc-800 text-zinc-400';
+            } else if (ethanolGrams <= maxGrams) {
+                statusEl.textContent = '✓ Dentro del límite responsable de referencia.';
+                statusEl.className = 'text-xs font-bold pt-2 border-t border-zinc-800 text-emerald-400';
+            } else {
+                statusEl.textContent = '⚠ Supera el límite responsable de referencia para una copa/sesión.';
+                statusEl.className = 'text-xs font-bold pt-2 border-t border-zinc-800 text-rose-400';
+            }
+        }
+
+        document.getElementById('openBookBtn').addEventListener('click', () => openEncyclopedia());
+        document.getElementById('backCoverBtn').addEventListener('click', showCover);
+        document.getElementById('prevChapterBtn').addEventListener('click', () => setChapter(activeChapterIdx - 1));
+        document.getElementById('nextChapterBtn').addEventListener('click', () => setChapter(activeChapterIdx + 1));
+
+        document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.getElementById('coverScreen').classList.add('hidden');
+                document.getElementById('appShell').classList.remove('hidden');
+                if (tab === 'recipes') {
+                    openEncyclopedia('recetas');
+                    switchTab('recipes');
+                } else if (tab === 'bar') {
+                    openEncyclopedia('bar');
+                    switchTab('bar');
+                } else if (tab === 'dining') {
+                    openEncyclopedia('comedor');
+                    switchTab('dining');
+                } else {
+                    switchTab(tab);
+                }
+            });
+        });
+
+        document.getElementById('addIngBtn').addEventListener('click', () => {
+            const name = document.getElementById('ingName').value.trim() || 'Ingrediente';
+            const oz = parseFloat(document.getElementById('ingOz').value);
+            const pct = parseFloat(document.getElementById('ingPct').value);
+            if (isNaN(oz) || oz <= 0 || isNaN(pct) || pct < 0) return;
+            calcIngredients.push({ name, oz, pct });
+            document.getElementById('ingName').value = '';
+            document.getElementById('ingOz').value = '';
+            document.getElementById('ingPct').value = '';
+            updateCalcResults();
+        });
+        document.getElementById('clearIngBtn').addEventListener('click', () => {
+            calcIngredients = [];
+            updateCalcResults();
+        });
+        document.getElementById('calcProfile').addEventListener('change', updateCalcResults);
+        document.getElementById('calcServings').addEventListener('input', updateCalcResults);
+
+        // Ícono de libro embebido para PWA
+        (function setupBookPWA() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#160a0e';
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.fillStyle = '#2b1119';
+            ctx.fillRect(96, 72, 320, 368);
+            ctx.strokeStyle = '#f0c850';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(96, 72, 320, 368);
+            ctx.fillStyle = '#0d0507';
+            ctx.fillRect(96, 72, 46, 368);
+            ctx.strokeStyle = 'rgba(247, 222, 138, 0.7)';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(172, 118, 206, 276);
+            ctx.fillStyle = '#f0c850';
+            ctx.font = '800 42px Inter, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('BB', 275, 184);
+            ctx.fillRect(204, 212, 142, 10);
+            ctx.fillRect(222, 246, 106, 8);
+
+            const iconUrl = canvas.toDataURL('image/png');
+            const iconLink = document.createElement('link');
+            iconLink.rel = 'icon';
+            iconLink.type = 'image/png';
+            iconLink.href = iconUrl;
+            document.head.appendChild(iconLink);
+
+            const appleLink = document.createElement('link');
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.sizes = '512x512';
+            appleLink.href = iconUrl;
+            document.head.appendChild(appleLink);
+
+            const manifest = {
+                name: 'Enciclopedia Bartender Integral',
+                short_name: 'BarBook',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                background_color: '#160a0e',
+                theme_color: '#160a0e',
+                icons: [
+                    { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                    { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(blob);
+            document.head.appendChild(manifestLink);
+        })();
+
+        let deferredBookInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredBookInstallPrompt = e;
+            document.getElementById('installBookBtn')?.classList.remove('hidden');
+            document.getElementById('installBookHeaderBtn')?.classList.remove('hidden');
+        });
+
+        async function triggerBookInstall() {
+            if (!deferredBookInstallPrompt) return;
+            deferredBookInstallPrompt.prompt();
+            await deferredBookInstallPrompt.userChoice;
+            deferredBookInstallPrompt = null;
+            document.getElementById('installBookBtn')?.classList.add('hidden');
+            document.getElementById('installBookHeaderBtn')?.classList.add('hidden');
+        }
+        document.getElementById('installBookBtn').addEventListener('click', triggerBookInstall);
+        document.getElementById('installBookHeaderBtn').addEventListener('click', triggerBookInstall);
+
+        renderChapter();
+    </script>
+</body>
+</html>
+```
