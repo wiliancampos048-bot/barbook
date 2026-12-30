@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -124,7 +125,7 @@
                 <div class="luxury-card rounded-2xl p-4 space-y-2.5 text-sm text-zinc-200">
                     <h2 class="text-base font-extrabold text-[#f0c850]">Protocolo de Servicio de Bar</h2>
                     <p><strong class="text-white">1. Mise en place:</strong> estaciones seca y húmeda separadas, cristalería fría y frutas/hierbas listas.</p>
-                    <p><strong class="text-white">2. Hielo y dilución:</strong> cubos densos para *old fashioned* y *rocks*; agitado firme de 10–12 s en *sours*.</p>
+                    <p><strong class="text-white">2. Hielo y dilución:</strong> cubos densos para <em>old fashioned</em> y <em>rocks</em>; agitado firme de 10–12 s en <em>sours</em>.</p>
                     <p><strong class="text-white">3. Ritmo y cobro:</strong> agua visible en barra, copas limpias por el tallo/base y cierre ordenado.</p>
                 </div>
             </section>
@@ -134,7 +135,7 @@
                 <div class="luxury-card rounded-2xl p-4 space-y-2.5 text-sm text-zinc-200">
                     <h2 class="text-base font-extrabold text-[#f0c850]">Servicio de Comedor y Maridaje</h2>
                     <p><strong class="text-white">1. Bienvenida:</strong> aperitivos secos o burbujeantes para abrir el apetito.</p>
-                    <p><strong class="text-white">2. Cortes y parrilla:</strong> tintos estructurados, *highballs* cítricos o *old fashioned* ahumados.</p>
+                    <p><strong class="text-white">2. Cortes y parrilla:</strong> tintos estructurados, <em>highballs</em> cítricos o <em>old fashioned</em> ahumados.</p>
                     <p><strong class="text-white">3. Sobremesa:</strong> digestivos, cafés de especialidad y opciones 0% alcohol.</p>
                 </div>
             </section>
@@ -170,31 +171,36 @@
                 num: 'Capítulo 1',
                 title: 'Fundamentos de la Barra y Mise en Place',
                 summary: 'Orden, higiene, ergonomía y preparación previa.',
-                content: 'Una barra profesional empieza antes de abrir. Separa estación seca y húmeda, ordena destilados por familia, mantén pinzas dedicadas para hielo y garantiza un colchón térmico en climas cálidos.'
+                content: 'Una barra profesional empieza antes de abrir. Separa estación seca y húmeda, ordena destilados por familia, mantén pinzas dedicadas para hielo y garantiza un colchón térmico en climas cálidos.',
+                checklist: ['Estación seca y húmeda separadas', 'Cristalería fría y limpia', 'Hielo de reserva listo']
             },
             {
                 num: 'Capítulo 2',
                 title: 'Química del Hielo, Dilución y ABV',
                 summary: 'Cálculo de graduación alcohólica y control de agua.',
-                content: 'El ABV final de una mezcla se calcula sumando (ml × ABV%) de cada ingrediente y dividiendo entre el volumen total. El hielo aporta frío y dilución; ajusta tiempos de shake y stir.'
+                content: 'El ABV final de una mezcla se calcula sumando (ml × ABV%) de cada ingrediente y dividiendo entre el volumen total. El hielo aporta frío y dilución; ajusta tiempos de shake y stir.',
+                checklist: ['Medir siempre en ml o oz exactos', 'Considerar deshielo en copa', 'Verificar densidad del hielo']
             },
             {
                 num: 'Capítulo 3',
                 title: 'Familias Clásicas de Coctelería',
                 summary: 'Sours, Highballs, Collins, Stirred y Tropicales.',
-                content: 'Dominar las familias clásicas permite improvisar con criterio: equilibra acidez, dulzor y graduación antes de añadir notas aromáticas o garnishes.'
+                content: 'Dominar las familias clásicas permite improvisar con criterio: equilibra acidez, dulzor y graduación antes de añadir notas aromáticas o garnishes.',
+                checklist: ['Balance ácido/dulce probado', 'Copa acorde al perfil', 'Garnish fresco al momento']
             },
             {
                 num: 'Capítulo 4',
                 title: 'Mocktails y Coctelería 0% Alcohol',
                 summary: 'Infusiones, shrubs, amargos botánicos y textura.',
-                content: 'Un buen mocktail no es solo jugo con refresco: construye estructura con tés, infusiones, vinagres frutales (shrubs) y aromas cítricos.'
+                content: 'Un buen mocktail no es solo jugo con refresco: construye estructura con tés, infusiones, vinagres frutales (shrubs) y aromas cítricos.',
+                checklist: ['Base aromática sin exceso de azúcar', 'Acidez o amargor en balance', 'Misma presentación que un clásico']
             },
             {
                 num: 'Capítulo 5',
                 title: 'Eventos, Barras Móviles y Parrilla',
                 summary: 'Escalado de batch, hielo por invitado y coordinación.',
-                content: 'Para eventos, calcula margen extra de hielo, estandariza recetas en batch y sincroniza los tiempos de barra con la salida de cortes en parrilla.'
+                content: 'Para eventos, calcula margen extra de hielo, estandariza recetas en batch y sincroniza los tiempos de barra con la salida de cortes en parrilla.',
+                checklist: ['Batch etiquetado y refrigerado', 'Margen de hielo para el clima', 'Coordinación con cocina/parrilla']
             }
         ];
 
@@ -232,27 +238,39 @@
                 .map((ch, idx) => ({ ch, idx }))
                 .filter(({ ch }) => !q || `${ch.num} ${ch.title} ${ch.summary} ${ch.content}`.toLowerCase().includes(q));
 
-            list.innerHTML = items.length
-                ? items.map(({ ch, idx }) => {
-                    const active = idx === activeChapterIdx;
-                    return `
-                        <button type="button" onclick="setChapter(${idx})" class="text-left p-3 rounded-xl border transition ${active ? 'bg-[#2b1119] border-[#f0c850]' : 'bg-[#0f0f12] border-zinc-800 hover:border-[#d4af37]/50'}">
-                            <p class="text-[10px] font-extrabold uppercase text-[#f0c850]">${ch.num}</p>
-                            <p class="text-xs font-bold text-white mt-0.5">${ch.title}</p>
-                            <p class="text-[11px] text-zinc-400 mt-0.5">${ch.summary}</p>
-                        </button>
-                    `;
-                }).join('')
-                : '<p class="text-xs text-zinc-400 col-span-2">No se encontraron capítulos.</p>';
+            list.innerHTML = '';
+            if (!items.length) {
+                const empty = document.createElement('p');
+                empty.className = 'text-xs text-zinc-400 col-span-2';
+                empty.textContent = 'No se encontraron capítulos.';
+                list.appendChild(empty);
+                return;
+            }
+
+            items.forEach(({ ch, idx }) => {
+                const active = idx === activeChapterIdx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `text-left p-3 rounded-xl border transition ${active ? 'bg-[#2b1119] border-[#f0c850]' : 'bg-[#0f0f12] border-zinc-800 hover:border-[#d4af37]/50'}`;
+                btn.innerHTML = `
+                    <p class="text-[10px] font-extrabold uppercase text-[#f0c850]">${ch.num}</p>
+                    <p class="text-xs font-bold text-white mt-0.5">${ch.title}</p>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">${ch.summary}</p>
+                `;
+                btn.addEventListener('click', () => setChapter(idx));
+                list.appendChild(btn);
+            });
         }
 
         function renderChapter() {
             const ch = CHAPTERS[activeChapterIdx] || CHAPTERS[0];
             document.getElementById('chapterCounter').textContent = `${activeChapterIdx + 1} / ${CHAPTERS.length}`;
+            const checks = (ch.checklist || []).map(item => `<li class="flex items-center gap-2 text-xs text-zinc-300"><span class="text-[#f0c850]">✓</span>${item}</li>`).join('');
             document.getElementById('chapterReader').innerHTML = `
                 <p class="text-xs font-extrabold uppercase text-[#f0c850]">${ch.num}</p>
                 <h3 class="text-lg font-extrabold text-white">${ch.title}</h3>
                 <p>${ch.content}</p>
+                <ul class="pt-2 border-t border-zinc-800 space-y-1.5">${checks}</ul>
             `;
             document.getElementById('prevChapterBtn').disabled = activeChapterIdx <= 0;
             document.getElementById('nextChapterBtn').disabled = activeChapterIdx >= CHAPTERS.length - 1;
@@ -295,9 +313,13 @@
             btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        renderRecipes();
-        renderChapterList();
-        renderChapter();
+        try {
+            renderRecipes();
+            renderChapterList();
+            renderChapter();
+        } catch (err) {
+            console.error('Error al inicializar BarBook:', err);
+        }
     </script>
 </body>
 </html>
