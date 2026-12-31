@@ -1,12 +1,11 @@
-
-const CACHE_NAME = "codice-bartender-lcw-v3";
+const CACHE_NAME = "codice-bartender-lcw-v4";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json",
   "./styles.css",
-  "./chapters.js",
   "./app.js",
+  "./chapters.js",
+  "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
@@ -38,9 +37,6 @@ self.addEventListener("fetch", (event) => {
       if (cached) return cached;
       return fetch(event.request)
         .then((response) => {
-          if (!response || response.status !== 200 || response.type !== "basic") {
-            return response;
-          }
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return response;
