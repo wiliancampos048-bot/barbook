@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BarBook Encarta · Los Cócteles de Willian</title>
+  <title>Encarta Willian Campos · Formación a Bartender Integral</title>
   <style>
     :root {
       --bg: #0c0a0b;
@@ -29,10 +29,6 @@
       line-height: 1.55;
     }
 
-    a { color: var(--gold-soft); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Barra superior estilo Encarta */
     .topbar {
       position: sticky;
       top: 0;
@@ -47,250 +43,134 @@
       backdrop-filter: blur(8px);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      width: 42px; height: 42px; border-radius: 50%;
       background: linear-gradient(135deg, var(--wine-bright), var(--wine));
       border: 2px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: var(--gold-soft);
-      font-size: 0.95rem;
-      flex-shrink: 0;
+      display: grid; place-items: center;
+      font-weight: 800; color: var(--gold-soft); font-size: 0.92rem; flex-shrink: 0;
     }
-
     .brand-title { font-weight: 700; font-size: 1rem; color: var(--gold-soft); }
-    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
 
-    .search-wrap {
-      flex: 1 1 240px;
-      position: relative;
-    }
-
+    .search-wrap { flex: 1 1 240px; }
     .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
+      width: 100%; padding: 10px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--text); font-size: 0.92rem; outline: none;
     }
-
     .search-input:focus { border-color: var(--gold); }
 
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 8px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer;
     }
-
     .btn:hover { border-color: var(--gold); color: var(--gold-soft); }
     .btn-gold {
       background: linear-gradient(135deg, var(--gold), #b08b1e);
-      color: #140f06;
-      border-color: var(--gold);
+      color: #140f06; border-color: var(--gold);
     }
 
-    /* Layout Encarta: 3 zonas */
     .shell {
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr) 290px;
-      gap: 16px;
-      max-width: 1380px;
-      margin: 16px auto;
-      padding: 0 16px 40px;
+      grid-template-columns: 295px minmax(0, 1fr) 275px;
+      gap: 16px; max-width: 1380px; margin: 16px auto; padding: 0 16px 40px;
     }
 
     .sidebar, .inspector, .main-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
     }
-
-    .sidebar, .inspector {
-      padding: 14px;
-      align-self: start;
-      position: sticky;
-      top: 76px;
-    }
+    .sidebar, .inspector { padding: 14px; align-self: start; position: sticky; top: 76px; }
 
     .sec-label {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      margin: 4px 0 10px;
-      font-weight: 700;
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--gold); margin: 10px 0 8px; font-weight: 700;
     }
+    .sec-label:first-child { margin-top: 2px; }
 
-    .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 68vh; overflow-y: auto; }
     .nav-btn {
-      width: 100%;
-      text-align: left;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid transparent; background: transparent; color: var(--text);
+      font-size: 0.83rem; cursor: pointer; display: flex; justify-content: space-between; gap: 6px;
     }
-
     .nav-btn:hover { background: var(--panel-2); border-color: var(--border); }
     .nav-btn.active {
       background: linear-gradient(90deg, rgba(125, 32, 54, 0.55), rgba(212, 175, 55, 0.14));
-      border-color: var(--gold);
-      color: var(--gold-soft);
-      font-weight: 700;
+      border-color: var(--gold); color: var(--gold-soft); font-weight: 700;
     }
 
     .main-card { padding: 22px; min-height: 70vh; }
 
-    /* Portada */
     .hero {
       background: linear-gradient(135deg, rgba(92, 22, 38, 0.72), rgba(21, 17, 19, 0.96));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 20px;
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
     }
-
-    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2.1rem); color: var(--gold-soft); }
-    .hero p { margin: 0 0 14px; color: var(--text); max-width: 70ch; }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+    .hero-kicker {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--gold); font-weight: 700; margin-bottom: 6px;
     }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.2vw, 2.2rem); color: var(--gold-soft); }
+    .hero-subtitle { margin: 0 0 10px; font-size: 1.08rem; font-weight: 600; color: var(--text); }
+    .hero-author { margin: 0 0 14px; font-size: 0.92rem; color: var(--gold-soft); }
+    .hero p { margin: 0 0 14px; max-width: 72ch; }
 
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .topic-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer;
     }
+    .topic-card:hover { border-color: var(--gold); }
+    .topic-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--gold-soft); }
+    .topic-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
 
-    .topic-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .topic-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--gold-soft); }
-    .topic-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
-
-    /* Artículo Encarta */
     .breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
     .article-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
     }
-    .article-head h2 { margin: 0; font-size: 1.55rem; color: var(--gold-soft); }
+    .article-head h2 { margin: 0; font-size: 1.5rem; color: var(--gold-soft); }
     .counter { font-size: 0.85rem; color: var(--muted); }
 
     .fact-box {
-      background: var(--panel-2);
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
+      background: var(--panel-2); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.9rem;
+    }
+    .warn-box {
+      background: rgba(125, 32, 54, 0.28); border: 1px solid var(--wine-bright);
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.86rem; color: var(--gold-soft);
     }
 
     .article-body p { margin: 0 0 12px; }
     .article-body ul { margin: 8px 0 16px 20px; }
     .article-body li { margin-bottom: 6px; }
 
-    .see-also {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
+    .see-also { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      cursor: pointer;
-      color: var(--gold-soft);
+      padding: 6px 12px; border-radius: 999px; background: var(--panel-2);
+      border: 1px solid var(--border); font-size: 0.83rem; cursor: pointer; color: var(--gold-soft);
     }
     .chip:hover { border-color: var(--gold); }
 
     .pager {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; gap: 10px;
+      margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* Inspector derecho: Calculadora ABV + Ficha institucional */
-    .calc-group { display: grid; gap: 8px; margin-bottom: 12px; }
-    .calc-group label { font-size: 0.8rem; color: var(--muted); }
-    .calc-group input {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
+    .stage-list { display: grid; gap: 8px; margin-top: 8px; }
+    .stage-item {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 0.8rem;
     }
-
-    .abv-result {
-      background: rgba(92, 22, 38, 0.45);
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      font-weight: 700;
-      color: var(--gold-soft);
-    }
+    .stage-item strong { color: var(--gold-soft); display: block; margin-bottom: 2px; }
 
     .meta-note {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--muted);
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--muted);
     }
-
-    .search-results {
-      margin-bottom: 16px;
-      display: none;
-    }
+    .search-results { margin-bottom: 16px; display: none; }
 
     @media (max-width: 1040px) {
       .shell { grid-template-columns: 1fr; }
@@ -301,31 +181,33 @@
 <body>
   <header class="topbar">
     <div class="brand" onclick="showCover()">
-      <div class="brand-badge">LCW</div>
+      <div class="brand-badge">EWC</div>
       <div>
-        <div class="brand-title">BarBook Encarta</div>
-        <div class="brand-sub">Los Cócteles de Willian · Edición Digital</div>
+        <div class="brand-title">Encarta Willian Campos</div>
+        <div class="brand-sub">Formación a Bartender Integral · Autor: Willian Campos</div>
       </div>
     </div>
 
     <div class="search-wrap">
-      <input id="searchInput" class="search-input" type="search" placeholder="Buscar en la enciclopedia (recetario, mise en place, ABV, parrilla...)" oninput="handleSearch()" />
+      <input id="searchInput" class="search-input" type="search" placeholder="Buscar capítulo por orden de aprendizaje (salón, cristalería, coctelera, sours...)" oninput="handleSearch()" />
     </div>
 
     <div class="top-actions">
       <button class="btn" onclick="showCover()">Portada</button>
-      <button class="btn btn-gold" onclick="openArticle(0)">Abrir Enciclopedia</button>
+      <button class="btn btn-gold" onclick="openArticle(0)">Empezar desde cero</button>
     </div>
   </header>
 
   <div class="shell">
     <aside class="sidebar">
-      <div class="sec-label">Índice de Capítulos</div>
+      <div class="sec-label">Ruta de Aprendizaje (1 a 42)</div>
       <ul id="navList" class="nav-list"></ul>
       <div class="meta-note">
+        <strong>Encarta:</strong> Encarta Willian Campos<br />
         <strong>Autor:</strong> Willian Campos<br />
         <strong>Entidad:</strong> Emprendimiento Willian Campos<br />
-        <strong>RIF:</strong> J-50833687-9
+        <strong>RIF:</strong> J-50833687-9<br />
+        <strong>Contacto:</strong> WA 04267746622 · Tel 04248237912
       </div>
     </aside>
 
@@ -335,24 +217,18 @@
     </main>
 
     <aside class="inspector">
-      <div class="sec-label">Calculadora Rápida de ABV</div>
-      <div class="calc-group">
-        <label for="volBase">Volumen base (ml)</label>
-        <input id="volBase" type="number" value="60" min="0" step="5" />
+      <div class="sec-label">Etapas del Alumno</div>
+      <div class="stage-list">
+        <div class="stage-item"><strong>Etapa 1 (Cap. 1–3)</strong>Vocación, historia y piso de comedor.</div>
+        <div class="stage-item"><strong>Etapa 2 (Cap. 4–7)</strong>Copas, herramientas, hielo y capas.</div>
+        <div class="stage-item"><strong>Etapa 3 (Cap. 8–14)</strong>Sin alcohol, directos, burbujas y jarras.</div>
+        <div class="stage-item"><strong>Etapa 4 (Cap. 15–26)</strong>Cítricos, batidos, cremas y refrescantes.</div>
+        <div class="stage-item"><strong>Etapa 5 (Cap. 27–38)</strong>Clásicos, aperitivos, lácteos y calientes.</div>
+        <div class="stage-item"><strong>Etapa 6 (Cap. 39–42)</strong>Cocktails, especialidades y cierre de carta.</div>
       </div>
-      <div class="calc-group">
-        <label for="abvBase">ABV base (%)</label>
-        <input id="abvBase" type="number" value="40" min="0" max="100" step="0.5" />
-      </div>
-      <div class="calc-group">
-        <label for="mixerVol">Mixer / agua / dilución (ml)</label>
-        <input id="mixerVol" type="number" value="90" min="0" step="5" />
-      </div>
-      <button class="btn btn-gold" style="width:100%; margin-bottom:10px;" onclick="calcABV()">Calcular ABV estimado</button>
-      <div id="abvOutput" class="abv-result">ABV estimado: 16.0%</div>
 
       <div class="meta-note">
-        <strong>Listo para OCR:</strong> cada nuevo capítulo extraído de tus fotos se añade al arreglo <code>ARTICLES</code> con sus enlaces de <em>Ver también</em>.
+        <strong>Criterio de fuentes:</strong> los textos antiguos sirven como referencia; las medidas exactas pendientes de verificar en las fotos quedan sujetas a re-captura (especialmente <code>1002231334.jpg</code>).
       </div>
     </aside>
   </div>
@@ -360,208 +236,227 @@
   <script>
     const ARTICLES = [
       {
-        id: "enciclopedia",
-        category: "Formación Base",
-        title: "Enciclopedia Virtual de Formación a Bartender Integrales",
-        fact: "Tomo 1 · Marco conceptual, ética de barra y estructura de estudio para cohortes y capacitación hotelera.",
-        summary: "Introducción general al programa formativo de Los Cócteles de Willian, orientado a dominar técnica, criterio sensorial, velocidad operativa y atención profesional.",
+        id: "formacion-bartender-integral",
+        category: "Etapa 1 · Vocación y Rol",
+        title: "Formación a Bartender Integral",
+        fact: "Encarta Willian Campos · Nueva generación de bartenders y mesoneros.",
+        summary: "Cuando empiezas desde cero conmigo, lo primero que te enseño es qué eres: un bartender integral no solo domina la barra, también domina el salón como mesonero. En esta enciclopedia te guío en primera persona para que sepas moverte con autoridad detrás del mostrador y entre mesas.",
         bullets: [
-          "Diferencia operativa entre atención servicial y hospitalidad técnica.",
-          "Estandarización de recetas en onzas y mililitros.",
-          "Preparación para anexar módulos extraídos de material fotográfico y manuales."
+          "Si sabes servir una mesa con respeto, leer al invitado y cuidar una copa, ya tienes media carrera ganada.",
+          "Separo mi labor como Maestro Técnico Voluntario en INCES de mi gestión comercial como Gestor Integral de Alimentos y Bebidas."
         ],
-        seeAlso: [1, 2, 3, 4]
+        seeAlso: [1, 2, 3]
       },
       {
-        id: "recetario",
-        category: "Recetario",
-        title: "Recetario Base de Barra",
-        fact: "Tomo 2 · Clásicos, perfiles aromáticos, balance ácido-dulce y plantillas de expansión.",
-        summary: "Núcleo de fórmulas fundamentales de barra. Diseñado para ir incorporando fichas de autor, proporciones exactas, cristalería y notas de ejecución.",
+        id: "el-bar-americano",
+        category: "Etapa 1 · Cultura del Oficio",
+        title: "El bar americano",
+        fact: "De dónde venimos y por qué ordenamos así.",
+        summary: "Antes de tocar una botella, quiero que entiendas el origen de la barra moderna. Hoy adapto esa herencia a la realidad de Los Cócteles de Willian: limpieza, ritmo, respeto por el cliente y cero improvisación.",
         bullets: [
-          "Clasificación por familia: refrescantes, construidos, batidos, removidos y cremosos.",
-          "Control de dilución y temperatura de servicio.",
-          "Espacio reservado para nuevas recetas digitalizadas desde tus fotos."
+          "Conocer la historia evita que repitas mitos en el turno.",
+          "El orden del bar nace de la necesidad de atender rápido y bien."
         ],
-        seeAlso: [0, 2, 4]
+        seeAlso: [0, 2, 3]
       },
       {
-        id: "servicio-bar",
-        category: "Operación",
-        title: "Protocolo de Servicio de Bar",
-        fact: "Tomo 3 · Estaciones, hielo, ritmo de turno y cierre de barra.",
-        summary: "Procedimientos de piso para mantener precisión y fluidez durante picos de demanda.",
+        id: "servicio-de-comedor-y-maridaje",
+        category: "Etapa 1 · Dominio del Salón",
+        title: "Servicio de comedor y maridaje",
+        fact: "Tu primera cancha práctica antes de lucirte en la barra.",
+        summary: "Empiezo por el salón porque ahí aprendes hospitalidad sin adulaje: saludar por su nombre, entregar agua de entrada, respetar las señales de cubiertos (incluida la cruz para espera) y acompañar cortes y parrilla a leña de manteco.",
         bullets: [
-          "<strong>Mise en place:</strong> estaciones seca y húmeda separadas, cristalería fría y frutas/hierbas listas.",
-          "<strong>Hielo y dilución:</strong> cubos densos para <em>old fashioned</em> y <em>rocks</em>; agitado firme de 10–12 s en <em>sours</em>.",
-          "<strong>Ritmo y cobro:</strong> agua visible en barra, copas limpias por el tallo/base y cierre ordenado."
+          "Nunca juzgues a un invitado por su ropa; lee sus señales.",
+          "Coordina siempre cocina, parrilla y barra para que el ritmo no se rompa."
         ],
         seeAlso: [0, 1, 3, 4]
       },
       {
-        id: "servicio-comedor",
-        category: "Hospitalidad",
-        title: "Servicio de Comedor y Maridaje",
-        fact: "Tomo 4 · Secuencia de mesa, cortes, parrilla y sobremesa.",
-        summary: "Coordinación entre barra y salón para acompañar cada tiempo del menú sin saturar el paladar.",
+        id: "cristaleria-y-utensilios",
+        category: "Etapa 2 · Herramientas y Copas",
+        title: "Cristalería y utensilios del bar",
+        fact: "Láminas 1–27 · Reconocer antes de mezclar.",
+        warning: "1002231334.jpg salió desenfocada; re-captura recomendada para validar detalles finos.",
+        summary: "Un alumno sin base tiene que aprender a nombrar y tomar cada copa y utensilio sin dudar. En mi barra enseñamos a sujetar por tallo o base, enfriar lo que corresponde y mantener cada estación impecable.",
         bullets: [
-          "<strong>Bienvenida:</strong> aperitivos secos o burbujeantes para abrir el apetito.",
-          "<strong>Cortes y parrilla:</strong> tintos estructurados, <em>highballs</em> cítricos o <em>old fashioned</em> ahumados.",
-          "<strong>Sobremesa:</strong> digestivos, cafés de especialidad y opciones 0% alcohol."
+          "Diferencia copas de tallo, vasos de servicio, goteros, exprimidores y medidores.",
+          "La cristalería limpia y fría ya mejora el trago antes de verter."
         ],
-        seeAlso: [0, 2, 4]
+        seeAlso: [2, 4, 5, 6]
       },
       {
-        id: "calculadora-abv",
-        category: "Ciencia y Control",
-        title: "Calculadora Rápida de ABV",
-        fact: "Tomo 5 · Estimación de graduación final tras mezcla y dilución.",
-        summary: "Herramienta de apoyo para calibrar cartas, aperitivos de baja graduación y opciones equilibradas para el cliente.",
+        id: "la-coctelera",
+        category: "Etapa 2 · Mecánica de Barra",
+        title: "La coctelera",
+        fact: "Coctelera de 3 piezas y postura correcta.",
+        summary: "Aquí te enseño a cerrar, sujetar y agitar con firmeza sin que se escape una gota. La coctelera es para integrar cítricos, jugos, jarabes, huevos o cremas con buen frío y control.",
         bullets: [
-          "Fórmula base: (Volumen base × ABV base) / (Volumen base + Volumen de dilución/mixer).",
-          "Útil para diseñar mocktails rebajados, spritz y porciones responsables.",
-          "Usa el panel lateral derecho para probar valores en tiempo real."
+          "Comprueba siempre el ajuste del cubre-boca antes de mover.",
+          "Al cerrar, desarma, limpia sin golpear y elimina olores."
         ],
-        seeAlso: [1, 2, 3]
-      }
-    ];
-
-    let currentIndex = null;
-
-    function renderNav() {
-      const nav = document.getElementById("navList");
-      nav.innerHTML = ARTICLES.map((art, idx) => `
-        <li>
-          <button class="nav-btn ${currentIndex === idx ? "active" : ""}" onclick="openArticle(${idx})">
-            <span>${idx + 1}. ${art.title}</span>
-            <span>›</span>
-          </button>
-        </li>
-      `).join("");
-    }
-
-    function showCover() {
-      currentIndex = null;
-      renderNav();
-      document.getElementById("searchResults").style.display = "none";
-      document.getElementById("viewContainer").innerHTML = `
-        <section class="hero">
-          <div class="breadcrumb">BarBook · Portada Encarta</div>
-          <h1>Enciclopedia Virtual de Formación a Bartender Integrales</h1>
-          <p>Consulta interactiva por tomos, búsqueda instantánea y calculadora de ABV. Base lista para ampliar con los capítulos que iremos transcribiendo desde tus fotos.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="openArticle(0)">ABRIR ENCICLOPEDIA</button>
-            <button class="btn" onclick="openArticle(1)">Ir al Recetario</button>
-          </div>
-        </section>
-
-        <div class="sec-label">Explorar Tomos Disponibles (${ARTICLES.length} / 5 base)</div>
-        <div class="grid-cards">
-          ${ARTICLES.map((art, i) => `
-            <div class="topic-card" onclick="openArticle(${i})">
-              <h3>${i + 1}. ${art.title}</h3>
-              <p>${art.summary}</p>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function openArticle(index) {
-      currentIndex = index;
-      renderNav();
-      const art = ARTICLES[index];
-      const prevBtn = index > 0
-        ? `<button class="btn" onclick="openArticle(${index - 1})">← Capítulo anterior</button>`
-        : `<button class="btn" disabled style="opacity:0.45;">← Capítulo anterior</button>`;
-      const nextBtn = index < ARTICLES.length - 1
-        ? `<button class="btn btn-gold" onclick="openArticle(${index + 1})">Siguiente capítulo →</button>`
-        : `<button class="btn" disabled style="opacity:0.45;">Siguiente capítulo →</button>`;
-
-      const seeAlsoHtml = (art.seeAlso || [])
-        .filter(i => ARTICLES[i])
-        .map(i => `<button class="chip" onclick="openArticle(${i})">${ARTICLES[i].title}</button>`)
-        .join("");
-
-      document.getElementById("viewContainer").innerHTML = `
-        <article>
-          <div class="breadcrumb">Enciclopedia &gt; ${art.category} &gt; ${art.title}</div>
-          <div class="article-head">
-            <h2>${art.title}</h2>
-            <div class="counter">${index + 1} / ${ARTICLES.length}</div>
-          </div>
-
-          <div class="fact-box"><strong>Ficha rápida:</strong> ${art.fact}</div>
-
-          <div class="article-body">
-            <p>${art.summary}</p>
-            <ul>${art.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
-          </div>
-
-          <div class="see-also">
-            <div class="sec-label">Ver también</div>
-            <div class="chips">${seeAlsoHtml}</div>
-          </div>
-
-          <div class="pager">
-            ${prevBtn}
-            ${nextBtn}
-          </div>
-        </article>
-      `;
-    }
-
-    function handleSearch() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const box = document.getElementById("searchResults");
-      if (!q) {
-        box.style.display = "none";
-        box.innerHTML = "";
-        return;
-      }
-
-      const matches = ARTICLES
-        .map((art, i) => ({ art, i }))
-        .filter(({ art }) =>
-          art.title.toLowerCase().includes(q) ||
-          art.category.toLowerCase().includes(q) ||
-          art.summary.toLowerCase().includes(q) ||
-          art.bullets.some(b => b.toLowerCase().includes(q))
-        );
-
-      box.style.display = "block";
-      if (!matches.length) {
-        box.innerHTML = `<div class="fact-box">Sin coincidencias para "<strong>${q}</strong>".</div>`;
-        return;
-      }
-
-      box.innerHTML = `
-        <div class="fact-box">
-          <strong>Resultados (${matches.length}):</strong>
-          <div class="chips">
-            ${matches.map(({ art, i }) => `<button class="chip" onclick="clearSearchAndOpen(${i})">${i + 1}. ${art.title}</button>`).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    function clearSearchAndOpen(index) {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("searchResults").style.display = "none";
-      openArticle(index);
-    }
-
-    function calcABV() {
-      const vol = Math.max(0, parseFloat(document.getElementById("volBase").value) || 0);
-      const abv = Math.max(0, Math.min(100, parseFloat(document.getElementById("abvBase").value) || 0));
-      const mixer = Math.max(0, parseFloat(document.getElementById("mixerVol").value) || 0);
-      const total = vol + mixer;
-      const est = total > 0 ? ((vol * abv) / total) : 0;
-      document.getElementById("abvOutput").textContent = `ABV estimado: ${est.toFixed(1)}%`;
-    }
-
-    showCover();
-    calcABV();
-  </script>
-</body>
-</html>
+        seeAlso: [3, 5, 6]
+      },
+      {
+        id: "vaso-mezclador",
+        category: "Etapa 2 · Mecánica de Barra",
+        title: "Vaso mezclador",
+        fact: "Refrescar con elegancia y claridad.",
+        summary: "Cuando el alumno ya domina la coctelera, pasa al vaso mezclador. Aquí se trabaja el refrescado suave con hielo denso para no enturbiar ni aguar de más.",
+        bullets: [
+          "Nunca metas gaseosas ni sodas dentro de la coctelera.",
+          "Usa cucharilla y colador con pulso constante."
+        ],
+        seeAlso: [3, 4, 6, 7]
+      },
+      {
+        id: "escala-de-densidades",
+        category: "Etapa 2 · Ciencia Básica",
+        title: "Escala de densidades y capas",
+        fact: "Entender el peso de los líquidos.",
+        summary: "Antes de armar tragos complejos, te hago entender por qué un líquido flota sobre otro. Es la base física para servir en capas y respetar el orden de armado.",
+        bullets: [
+          "De mayor a menor densidad, con vertido controlado.",
+          "Te da criterio para no mezclar a ciegas."
+        ],
+        seeAlso: [5, 36, 37]
+      },
+      {
+        id: "limonadas-y-naranjadas",
+        category: "Etapa 3 · Primeras Preparaciones",
+        title: "Limonadas y naranjadas",
+        fact: "Sin alcohol y con pulso de barra.",
+        summary: "Aquí arrancas a preparar bebidas reales: exprimir sin amargar, disolver bien el azúcar o almíbar y servir frescura inmediata. En mis eventos las opciones sin alcohol tienen la misma dignidad que una copa de autor.",
+        bullets: [
+          "Ideal para ganar velocidad, higiene y balance ácido-dulce.",
+          "Hielo limpio y fruta fresca al momento."
+        ],
+        seeAlso: [3, 6, 8, 9]
+      },
+      {
+        id: "los-highballs",
+        category: "Etapa 3 · Construidos Directos",
+        title: "Los highballs",
+        fact: "Estructura simple, ejecución impecable.",
+        summary: "Para mí un highball es el examen de honestidad del bartender: poco ingrediente, hielo denso y burbuja viva. Si fallas aquí, se nota de inmediato.",
+        bullets: [
+          "Enfría el vaso y cuida el gas al integrar.",
+          "Excelentes para acompañar cortes y parrilla."
+        ],
+        seeAlso: [7, 9, 10]
+      },
+      {
+        id: "los-rickeys",
+        category: "Etapa 3 · Construidos Directos",
+        title: "Los rickey",
+        fact: "Secos, cítricos y sin exceso de dulce.",
+        summary: "Te sirven para entrenar el paladar hacia lo seco y refrescante, aprendiendo a medir acidez y soda sin tapar el destilado.",
+        bullets: [
+          "Lima fresca prensada con criterio.",
+          "Servicio directo y limpio."
+        ],
+        seeAlso: [7, 8, 10]
+      },
+      {
+        id: "los-coolers",
+        category: "Etapa 3 · Refrescantes Largos",
+        title: "Los coolers",
+        fact: "Baja intensidad y frescura prolongada.",
+        summary: "Aprendes a construir tragos amables para tardes calurosas o recepciones donde el invitado busca ligereza.",
+        bullets: [
+          "Completa con soda, ginger-ale o tónica fría.",
+          "Decoración sobria y funcional."
+        ],
+        seeAlso: [8, 9, 11]
+      },
+      {
+        id: "cuba-libre",
+        category: "Etapa 3 · Alta Rotación",
+        title: "Cuba libre",
+        fact: "Velocidad, orden y sabor constante.",
+        summary: "En la calle te lo van a pedir mil veces. Te enseño a hacerlo con orgullo: buen hielo, lima bien exprimida y cola fría, sin convertirlo en un vaso descuidado.",
+        bullets: [
+          "Evita triturar la cáscara hasta amargar.",
+          "Mantén el mismo estándar en la primera y la última ronda."
+        ],
+        seeAlso: [8, 10, 12]
+      },
+      {
+        id: "los-mulers",
+        category: "Etapa 3 · Alta Rotación",
+        title: "Los mulers",
+        fact: "Cerveza y cítricos en servicio ágil.",
+        summary: "Una familia práctica para barras concurridas donde debes sostener temperatura y espuma sin perder limpieza.",
+        bullets: [
+          "Cristalería fría y vertido sin golpes bruscos."
+        ],
+        seeAlso: [11, 13, 14]
+      },
+      {
+        id: "los-cups",
+        category: "Etapa 3 · Servicio Grupal",
+        title: "Los cups",
+        fact: "Maceraciones en jarra para eventos.",
+        summary: "Cuando el alumno pasa de la copa individual al catering, aprende aquí a calcular fruta, frío y rendimiento para mesas completas.",
+        bullets: [
+          "Usa fruta firme para no enturbiar la jarra."
+        ],
+        seeAlso: [2, 12, 14]
+      },
+      {
+        id: "los-punchs",
+        category: "Etapa 3 · Servicio Grupal",
+        title: "Los punchs",
+        fact: "Ponches fríos y calientes con criterio.",
+        summary: "Te enseño a balancear dulzor, acidez y dilución cuando sirves volumen en celebraciones familiares o corporativas.",
+        bullets: [
+          "Prueba el conjunto antes de abrir el servicio."
+        ],
+        seeAlso: [13, 15, 34]
+      },
+      {
+        id: "los-collins",
+        category: "Etapa 4 · Equilibrio Cítrico",
+        title: "Los collins",
+        fact: "Proporción clásica en vaso largo.",
+        summary: "Con esta familia afinas la coordinación entre medidor, cuchara y burbuja en tragos de mayor volumen.",
+        bullets: [
+          "Integra endulzante y cítrico antes de coronar."
+        ],
+        seeAlso: [8, 14, 16]
+      },
+      {
+        id: "los-fixes",
+        category: "Etapa 4 · Equilibrio Cítrico",
+        title: "Los fixes",
+        fact: "Hielo picado y fruta de temporada.",
+        summary: "Aprendes a trabajar hielo picado sin que el trago se vuelva agua en dos minutos.",
+        bullets: [
+          "Disuelve bien antes de llenar el vaso."
+        ],
+        seeAlso: [15, 17, 18]
+      },
+      {
+        id: "los-sours",
+        category: "Etapa 4 · Batido y Espuma",
+        title: "Los sours",
+        fact: "El pilar ácido-dulce del bartender.",
+        summary: "Aquí te exijo muñeca: agitado firme, balance exacto entre acidez y dulzor, y copa bien fría. Un buen sour define a un bartender.",
+        bullets: [
+          "Ajusta el limón o la lima según su acidez real."
+        ],
+        seeAlso: [4, 16, 18, 19]
+      },
+      {
+        id: "los-fizzes",
+        category: "Etapa 4 · Batido y Espuma",
+        title: "Los fizzes",
+        fact: "Textura batida con remate efervescente.",
+        summary: "Aprendes a entregar de inmediato para que la corona se mantenga viva y agradable en boca.",
+        bullets: [
+          "No dejes reposar la copa en la barra."
+        ],
+        seeAlso: [17, 19, 20]
+      },
+      {
+        id: "los-daisies",
+        category: "Etapa 4 · Frescura Flora
