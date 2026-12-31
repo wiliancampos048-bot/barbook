@@ -7,197 +7,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Códice del Bartender" />
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
   <title>Códice del Bartender · Formación a Bartender Integral</title>
-  <style>
-    :root {
-      --bg: #0c0a0b;
-      --panel: #151113;
-      --panel-2: #1d1619;
-      --wine: #5c1626;
-      --wine-bright: #7d2036;
-      --gold: #d4af37;
-      --gold-soft: #f0d77d;
-      --text: #f5f1eb;
-      --muted: #b9afa5;
-      --border: rgba(212, 175, 55, 0.28);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(circle at top right, rgba(92, 22, 38, 0.38), var(--bg) 54%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      background: rgba(16, 12, 14, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(8px);
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-badge {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--wine-bright), var(--wine));
-      border: 2px solid var(--gold);
-      display: grid; place-items: center;
-      font-weight: 800; color: var(--gold-soft); font-size: 0.9rem; flex-shrink: 0;
-    }
-    .brand-title { font-weight: 800; font-size: 1rem; color: var(--gold-soft); letter-spacing: 0.02em; }
-    .brand-sub { font-size: 0.74rem; color: var(--muted); }
-
-    .search-wrap { flex: 1 1 220px; }
-    .search-input {
-      width: 100%; padding: 10px 14px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--panel-2);
-      color: var(--text); font-size: 0.92rem; outline: none;
-    }
-    .search-input:focus { border-color: var(--gold); }
-
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
-      padding: 9px 13px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-    }
-    .btn:hover { border-color: var(--gold); color: var(--gold-soft); }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #b08b1e);
-      color: #140f06; border-color: var(--gold);
-    }
-
-    .install-banner {
-      display: none;
-      max-width: 1380px;
-      margin: 12px 14px 0;
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      border: 1px solid var(--gold);
-      background: linear-gradient(90deg, rgba(125, 32, 54, 0.55), rgba(29, 22, 25, 0.95));
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .shell {
-      display: grid;
-      grid-template-columns: 295px minmax(0, 1fr) 280px;
-      gap: 16px; max-width: 1380px; margin: 16px auto; padding: 0 14px 48px;
-    }
-
-    .sidebar, .inspector, .main-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-    }
-    .sidebar, .inspector { padding: 14px; align-self: start; position: sticky; top: 78px; }
-
-    .sec-label {
-      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--gold); margin: 10px 0 8px; font-weight: 800;
-    }
-    .sec-label:first-child { margin-top: 2px; }
-
-    .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 62vh; overflow-y: auto; }
-    .nav-btn {
-      width: 100%; text-align: left; padding: 9px 11px; border-radius: 9px;
-      border: 1px solid transparent; background: var(--panel-2); color: var(--text);
-      font-size: 0.84rem; cursor: pointer; display: flex; justify-content: space-between; gap: 6px;
-    }
-    .nav-btn.active {
-      background: linear-gradient(90deg, rgba(125, 32, 54, 0.7), rgba(212, 175, 55, 0.18));
-      border-color: var(--gold); color: var(--gold-soft); font-weight: 700;
-    }
-
-    .main-card { padding: 20px; min-height: 60vh; }
-
-    .hero {
-      background: linear-gradient(135deg, rgba(92, 22, 38, 0.82), rgba(21, 17, 19, 0.96));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
-    }
-    .hero-kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--gold); font-weight: 800; }
-    .hero h1 { margin: 5px 0 6px; font-size: clamp(1.55rem, 3.4vw, 2.25rem); color: var(--gold-soft); }
-    .hero-subtitle { margin: 0 0 8px; font-size: 1.06rem; font-weight: 600; }
-    .hero-author { margin: 0 0 12px; font-size: 0.92rem; color: var(--gold-soft); }
-
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
-    .topic-card {
-      width: 100%; text-align: left;
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer;
-      color: var(--text);
-    }
-    .topic-card:hover { border-color: var(--gold); }
-    .topic-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--gold-soft); }
-    .topic-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
-
-    .breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
-    .article-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
-    }
-    .article-head h2 { margin: 0; font-size: 1.45rem; color: var(--gold-soft); }
-    .fact-box {
-      background: var(--panel-2); border-left: 4px solid var(--gold);
-      border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.92rem;
-    }
-    .study-grid { display: grid; gap: 10px; margin-top: 14px; }
-    .study-box {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 14px; font-size: 0.92rem;
-    }
-    .study-box strong { color: var(--gold-soft); display: block; margin-bottom: 4px; font-size: 0.88rem; }
-
-    .see-also { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; background: var(--panel-2);
-      border: 1px solid var(--border); font-size: 0.83rem; cursor: pointer; color: var(--gold-soft);
-    }
-
-    .pager {
-      display: flex; justify-content: space-between; gap: 10px;
-      margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border);
-    }
-
-    .stage-list { display: grid; gap: 8px; margin-top: 8px; }
-    .stage-btn {
-      width: 100%; text-align: left;
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 9px; padding: 10px 12px; font-size: 0.84rem; color: var(--text); cursor: pointer;
-    }
-    .stage-btn:hover { border-color: var(--gold); }
-    .stage-btn strong { color: var(--gold-soft); display: block; margin-bottom: 2px; }
-
-    .meta-note {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
-      font-size: 0.78rem; color: var(--muted);
-    }
-    .search-results { margin-bottom: 14px; display: none; }
-
-    @media (max-width: 1040px) {
-      .shell { grid-template-columns: 1fr; }
-      .sidebar, .inspector { position: static; }
-      .main-card { order: -1; }
-      .nav-list { max-height: 240px; }
-    }
-  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand" data-action="cover">
-      <div class="brand-badge">LCW</div>
+      <img class="brand-logo" src="./icons/icon-192.png" alt="Logo Los Cócteles de Willian" />
       <div>
         <div class="brand-title">Códice del Bartender</div>
         <div class="brand-sub">Formación a Bartender Integral · Autor: Willian Campos</div>
@@ -205,7 +24,13 @@
     </div>
 
     <div class="search-wrap">
-      <input id="searchInput" class="search-input" type="search" placeholder="Buscar capítulo (salón, cristalería, coctelera, sours...)" />
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Buscar capítulo (salón, cristalería, coctelera, sours...)"
+        autocomplete="off"
+      />
     </div>
 
     <div class="top-actions">
@@ -254,140 +79,7 @@
     </aside>
   </div>
 
-  <script>
-    let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById("installBtn");
-      const banner = document.getElementById("installBanner");
-      if (btn) btn.style.display = "inline-block";
-      if (banner) banner.style.display = "flex";
-    });
-
-    async function installApp() {
-      if (!deferredPrompt) {
-        alert("En Chrome para Android: toca los 3 puntos (⋮) y elige 'Instalar aplicación' o 'Agregar a la pantalla principal'. En iPhone/Safari: Compartir → 'Agregar a inicio'.");
-        return;
-      }
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=3").catch(() => {});
-      });
-    }
-
-    const CHAPTERS = [
-      {
-        stage: "Etapa 1 · Vocación y Rol",
-        title: "Formación a Bartender Integral",
-        objective: "Entender qué significa ser bartender integral bajo la escuela de Los Cócteles de Willian.",
-        voice: "Un bartender integral no solo domina la barra: también domina el salón como mesonero. En Emprendimiento Willian Campos (RIF J-50833687-9) formo profesionales que se mueven con autoridad detrás del mostrador, en la estación y entre mesas.",
-        protocol: "Puntualidad, uniforme impecable (camisa negra o vinotinto, chaleco con botones dorados y corbata por dentro), saludo firme y respeto por cada turno.",
-        mistake: "Creer que saber agitar una copa te exime de atender una mesa, levantar un plato o cuidar el ritmo del salón."
-      },
-      {
-        stage: "Etapa 1 · Cultura del Oficio",
-        title: "El bar americano",
-        objective: "Ubicar la evolución del bar moderno y organizar una estación funcional.",
-        voice: "El cóctel moderno nació en Estados Unidos a finales del siglo XIX y se consolidó en Europa tras la Primera Guerra Mundial, desplazando viejas tabernas y cafés. Hoy en mis clases lo llevo a la práctica: desde un mueble sencillo con lo esencial hasta una barra completa, lo que manda es el criterio y el orden.",
-        protocol: "Separar estación seca y húmeda, calibrar botellas base y abrir siempre con inventario revisado.",
-        mistake: "Acumular botellas sin rotación ni criterio de carta."
-      },
-      {
-        stage: "Etapa 1 · Dominio del Salón",
-        title: "Servicio de comedor y maridaje",
-        objective: "Aplicar hospitalidad profesional, lectura de mesa y armonía con comida.",
-        voice: "El salón es tu primera cancha real: educar al cliente con profesionalismo, sin adulaje. Saludo por su nombre, agua de cortesía al llegar y lectura limpia de la mesa, coordinando barra, cocina y parrilla.",
-        protocol: "Respetar señales de cubiertos (incluida la cruz para espera) y acompañar carnes, entradas o postres con criterio.",
-        mistake: "Juzgar a un comensal por su ropa o romper el ritmo entre tiempos."
-      },
-      {
-        stage: "Etapa 2 · Herramientas y Copas",
-        title: "Cristalería y utensilios del bar",
-        objective: "Identificar, manipular y cuidar copas, vasos y herramientas de estación.",
-        voice: "Antes de pedirte velocidad te exijo conocer tu estación: copas de cóctel, licores, vinos, oporto/jerez, balón, cobbler/cup, vasos on the rocks, long drinks, jarras, velicomen, portapajillas, gotero y exprimidor.",
-        protocol: "Sujetar por tallo o base, inspeccionar contra luz, pulir sin marcas y enfriar cuando aplique.",
-        mistake: "Dejar huellas en el borde o apilar cristalería golpeándola."
-      },
-      {
-        stage: "Etapa 2 · Mecánica de Barra",
-        title: "La coctelera",
-        objective: "Agitar con firmeza, higiene y control de presión en coctelera de tres piezas.",
-        voice: "Si la receta lleva crema, huevo, jugos, jarabes o azúcar, va en coctelera (nunca por encima de tres cuartas partes). Las gaseosas jamás entran ahí. Reviso el ajuste, agito con ritmo controlado sin pasar de mi cara y al cerrar desarmo y lavo con agua caliente.",
-        protocol: "Comprobar vaso, cubre-vaso y cubre-boca; sostener con firmeza; verter suave y eliminar olores al lavar.",
-        mistake: "Meter refrescos o sodas en la coctelera o llenar de más."
-      },
-      {
-        stage: "Etapa 2 · Mecánica de Barra",
-        title: "Vaso mezclador",
-        objective: "Refrescar mezclas manteniendo claridad, cuerpo y control térmico.",
-        voice: "Cuando el trago pide elegancia y transparencia, el vaso mezclador (con su cucharilla y pasador o gusanillo) es tu aliado. Mantengo el vaso frío, giro con pulso limpio y evito castigar la textura con exceso de deshielo.",
-        protocol: "Respetar el orden de carga, remover lo necesario para enfriar y colar sin arrastres.",
-        mistake: "Batir de más y aguar una mezcla que debía salir sedosa."
-      },
-      {
-        stage: "Etapa 2 · Física en Copa",
-        title: "Escala de densidades y capas",
-        objective: "Construir tragos estratificados sin enturbiar la presentación.",
-        voice: "El truco de las capas no es suerte, es física: de mayor a menor densidad, con la copa ligeramente inclinada para que el líquido resbale sin mezclarse.",
-        protocol: "Verter lento sobre dorso de cucharilla o pared interna fría y presentar con limpieza.",
-        mistake: "Caer desde altura o mezclar densidades opuestas sin control."
-      },
-      {
-        stage: "Etapa 3 · Clima Cálido",
-        title: "Limonadas y naranjadas",
-        objective: "Ejecutar refrescos cítricos con y sin alcohol al nivel de la casa.",
-        voice: "En clima cálido, una limonada o naranjada mal hecha te quema más rápido que un trago fuerte. Exijo cítrico fresco, azúcar bien disuelta y agua o hielo limpio —tanto en opciones sin alcohol como en versiones con ron, jerez, curaçao o Grand Marnier.",
-        protocol: "Hielo abundante y limpio, disolución previa del endulzante y guarnición fresca al momento.",
-        mistake: "Servir azúcar sin disolver o fruta pasada."
-      },
-      {
-        stage: "Etapa 3 · Directos",
-        title: "Los highballs",
-        objective: "Servir tragos largos con burbuja viva y mínima dilución.",
-        voice: "El highball es precisión mínima: destilado medido, hielo firme y cierre con soda, ginger ale o tónica (referencias como anís, champagne, gin, ginger, jerez, ron y whisky highball).",
-        protocol: "Enfriar la base, integrar con un movimiento corto y proteger el gas.",
-        mistake: "Revolver en exceso y matar la efervescencia."
-      },
-      {
-        stage: "Etapa 3 · Acidez Limpia",
-        title: "Los rickey",
-        objective: "Equilibrar destilado, limón fresco y soda para media tarde.",
-        voice: "El rickey es prueba de fuego para la acidez limpia: base alcohólica, jugo de limón fresco, hielo y cierre con soda (como brandy, carlton, gin, la florida, ron y vodka rickey).",
-        protocol: "Exprimir al momento, medir con jigger y coronar con burbuja fría.",
-        mistake: "Usar concentrados artificiales que opacan el destilado."
-      },
-      {
-        stage: "Etapa 3 · Refrescantes",
-        title: "Los coolers",
-        objective: "Armar tragos suaves y extensibles para jornadas largas.",
-        voice: "Un cooler es frescura de perfil moderado: se estira con soda, ginger ale, tónica, limonada o naranjada para que el invitado sostenga el ritmo (apricot, boston, brunswik, bull-dog, jerez, mint, orange, ramson, remger y zenith).",
-        protocol: "Vaso amplio, hielo denso y cierre aromático con corteza o menta.",
-        mistake: "Sobrecargar de almíbar y volverlo empalagoso."
-      },
-      {
-        stage: "Etapa 3 · Alta Rotación",
-        title: "Cuba libre",
-        objective: "Entregar velocidad y limpieza en un clásico de barra.",
-        voice: "El Cuba Libre exige respeto por el hielo y la cola bien fría: ron (o variantes históricas de su familia), toque cítrico al momento y sorbete.",
-        protocol: "Hielo al tope, vertido controlado para no espumar de más y rodaja fresca.",
-        mistake: "Usar refresco tibio o sin gas."
-      },
-      {
-        stage: "Etapa 3 · Barra Cervecera",
-        title: "Los mulers",
-        objective: "Combinar cerveza fría con destilados o cítricos cuidando espuma.",
-        voice: "En los mulers la cerveza fría manda: hay que equilibrar cuerpo, espuma y toque alcohólico sin desbordar el vaso (black velvet, brandy, dog's nose, moscow, münchener y whisky muler).",
-        protocol: "Cristalería fría, inclinación correcta al verter y servicio inmediato.",
-        mistake: "Agitar en coctelera ingredientes carbonatados."
-      },
-      {
-        stage: "Etapa 3 · Servicio de Jarra",
-        title: "Los cups",
-        objective: "Macerar vinos y frutas para eventos sin enturbiar la jarra.",
-        voice: "Los cups son jarras de hospitalida
+  <script src="./chapters.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
