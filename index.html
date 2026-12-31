@@ -2,84 +2,32 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#5c1626" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Códice del Bartender" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Códice del Bartender — Los Cócteles de Willian</title>
+  <meta name="theme-color" content="#2b0d14" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
-  <title>Códice del Bartender · Formación a Bartender Integral</title>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand" data-action="cover">
-      <img class="brand-logo" src="./icons/icon-192.png" alt="Logo Los Cócteles de Willian" />
-      <div>
-        <div class="brand-title">Códice del Bartender</div>
-        <div class="brand-sub">Formación a Bartender Integral · Autor: Willian Campos</div>
-      </div>
-    </div>
-
-    <div class="search-wrap">
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="Buscar capítulo (salón, cristalería, coctelera, sours...)"
-        autocomplete="off"
+  <header class="site-header">
+    <a class="brand-link" href="./" aria-label="Inicio — Códice del Bartender">
+      <img
+        src="./icons/icon-192.png"
+        alt="Los Cócteles de Willian — Emprendimiento Willian Campos"
+        class="brand-logo"
       />
-    </div>
-
-    <div class="top-actions">
-      <button id="installBtn" class="btn btn-gold" type="button" style="display:none;" data-action="install">Instalar App</button>
-      <button class="btn" type="button" data-action="cover">Portada</button>
-      <button class="btn btn-gold" type="button" data-chapter="0">Empezar desde cero</button>
+    </a>
+    <div class="brand-meta">
+      <h1>Códice del Bartender</h1>
+      <p>Formación a Bartender Integral · Autor: Willian Campos</p>
     </div>
   </header>
 
-  <div id="installBanner" class="install-banner">
-    <div>
-      <strong style="color:var(--gold-soft);">Instala Códice del Bartender en tu móvil</strong>
-      <div style="font-size:0.83rem;color:var(--muted);">Funciona sin conexión en Android y iOS desde tu pantalla principal.</div>
-    </div>
-    <button class="btn btn-gold" type="button" data-action="install">Instalar ahora</button>
-  </div>
+  <main id="app"></main>
 
-  <div class="shell">
-    <main class="main-card">
-      <div id="searchResults" class="search-results"></div>
-      <div id="viewContainer"></div>
-    </main>
-
-    <aside class="sidebar">
-      <div class="sec-label">Ruta de Aprendizaje (1 a 42)</div>
-      <ul id="navList" class="nav-list"></ul>
-      <div class="meta-note">
-        <strong>App:</strong> Códice del Bartender<br />
-        <strong>Autor:</strong> Willian Campos<br />
-        <strong>Entidad:</strong> Emprendimiento Willian Campos<br />
-        <strong>RIF:</strong> J-50833687-9<br />
-        <strong>Contacto:</strong> WA 04267746622 · Tel 04248237912
-      </div>
-    </aside>
-
-    <aside class="inspector">
-      <div class="sec-label">Etapas del Alumno (toca para abrir)</div>
-      <div class="stage-list">
-        <button class="stage-btn" type="button" data-chapter="0"><strong>Etapa 1 (Cap. 1–3)</strong>Vocación, bar americano y piso de comedor.</button>
-        <button class="stage-btn" type="button" data-chapter="3"><strong>Etapa 2 (Cap. 4–7)</strong>Cristalería, coctelera, mezclador y capas.</button>
-        <button class="stage-btn" type="button" data-chapter="7"><strong>Etapa 3 (Cap. 8–14)</strong>Refrescantes, directos, burbujas y jarras.</button>
-        <button class="stage-btn" type="button" data-chapter="14"><strong>Etapa 4 (Cap. 15–26)</strong>Cítricos, batidos, cremas y aromáticos.</button>
-        <button class="stage-btn" type="button" data-chapter="26"><strong>Etapa 5 (Cap. 27–38)</strong>Clásicos, aperitivos, lácteos y calientes.</button>
-        <button class="stage-btn" type="button" data-chapter="38"><strong>Etapa 6 (Cap. 39–42)</strong>Crustas, frappés, cobblers y carta clásica.</button>
-      </div>
-    </aside>
-  </div>
-
-  <script src="./chapters.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./chapters.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
