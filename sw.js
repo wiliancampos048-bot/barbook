@@ -1,4 +1,4 @@
-const CACHE_NAME = "codice-bartender-lcw-v4";
+const CACHE_NAME = "codice-bartender-lcw-v6";
 const ASSETS = [
   "./",
   "./index.html",
