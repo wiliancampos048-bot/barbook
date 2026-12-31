@@ -5,27 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Códice del Bartender — Los Cócteles de Willian</title>
   <meta name="theme-color" content="#2b0d14" />
+  <meta name="description" content="Manual práctico y modular de formación a Bartender Integral, servicio de salón, técnicas de barra y repertorio clásico." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="site-header">
-    <a class="brand-link" href="./" aria-label="Inicio — Códice del Bartender">
-      <img
-        src="./icons/icon-192.png"
-        alt="Los Cócteles de Willian — Emprendimiento Willian Campos"
-        class="brand-logo"
-      />
-    </a>
-    <div class="brand-meta">
-      <h1>Códice del Bartender</h1>
-      <p>Formación a Bartender Integral · Autor: Willian Campos</p>
+    <div class="brand-row">
+      <a class="brand-link" href="./" aria-label="Inicio — Códice del Bartender">
+        <img
+          src="./icons/icon-192.png"
+          alt="Los Cócteles de Willian — Emprendimiento Willian Campos"
+          class="brand-logo"
+        />
+      </a>
+      <div class="brand-meta">
+        <h1>Códice del Bartender</h1>
+        <p>Formación a Bartender Integral · Autor: Willian Campos</p>
+      </div>
     </div>
+
+    <div class="search-wrap">
+      <input
+        id="chapterSearch"
+        class="search-input"
+        type="search"
+        placeholder="Buscar capítulo (salón, cristalería, coctelera..."
+        aria-label="Buscar capítulo"
+      />
+    </div>
+
+    <nav class="header-actions" aria-label="Navegación principal">
+      <button id="btnCover" class="btn btn-dark" type="button">Portada</button>
+      <button id="btnStart" class="btn btn-gold" type="button">Empezar desde cero</button>
+    </nav>
   </header>
 
-  <main id="app"></main>
+  <main id="app" class="app-container">
+    <section class="cover-hero">
+      <div class="cover-badge">
+        Los Cócteles de Willian · Emprendimiento Willian Campos
+      </div>
+      <h2>Códice del Bartender</h2>
+      <p class="cover-lead">
+        Manual práctico y modular de formación a Bartender Integral, servicio de salón, técnicas de barra y repertorio clásico.
+      </p>
+      <div class="cover-actions">
+        <button id="btnChapter1" class="btn btn-gold" type="button">Comenzar Capítulo 1</button>
+        <button id="btnGlassware" class="btn btn-wine" type="button">Ir a Cristalería y Técnica</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Los Cócteles de Willian · Emprendimiento Willian Campos · RIF: J-50833687-9</p>
+  </footer>
 
   <script src="./chapters.js"></script>
   <script src="./app.js"></script>
