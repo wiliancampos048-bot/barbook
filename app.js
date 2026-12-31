@@ -8,17 +8,35 @@
   function getChapters() {
     if (Array.isArray(window.CHAPTERS) && window.CHAPTERS.length) return window.CHAPTERS;
     if (Array.isArray(window.chapters) && window.chapters.length) return window.chapters;
-    return Array.from({ length: 42 }, (_, i) => ({
-      number: i + 1,
-      title: `Capítulo ${i + 1}`,
-      summary: "Contenido modular de formación del Códice del Bartender.",
-      content:
-        "Capítulo cargado desde la estructura modular. Verifica que chapters.js exporte window.CHAPTERS con el texto completo de este módulo."
-    }));
+    return [];
   }
 
   const chapters = getChapters();
   let currentIndex = null;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getChapterBodyHtml(ch) {
+    if (Array.isArray(ch.paragraphs) && ch.paragraphs.length) {
+      return ch.paragraphs
+        .map((p) => `<p class="chapter-p">${escapeHtml(p)}</p>`)
+        .join("");
+    }
+    const fallback = ch.content || ch.body || ch.text || ch.summary || "";
+    if (!fallback) {
+      return `<p class="chapter-p">Contenido en preparación para este capítulo.</p>`;
+    }
+    return fallback
+      .split(/\n+/)
+      .map((p) => `<p class="chapter-p">${escapeHtml(p)}</p>`)
+      .join("");
+  }
 
   function renderCover() {
     currentIndex = null;
@@ -45,18 +63,29 @@
   }
 
   function renderChapter(index) {
+    if (!chapters.length) {
+      appEl.innerHTML = `
+        <section class="chapter-card">
+          <h2>Sin capítulos cargados</h2>
+          <p class="chapter-p">Verifica que chapters.js defina window.CHAPTERS sin errores de sintaxis.</p>
+        </section>
+      `;
+      return;
+    }
+
     const safeIndex = Math.max(0, Math.min(chapters.length - 1, index));
     currentIndex = safeIndex;
     const ch = chapters[safeIndex];
-    const num = ch.number || safeIndex + 1;
+    const num = ch.num || ch.number || safeIndex + 1;
     const title = ch.title || `Capítulo ${num}`;
-    const body = ch.content || ch.body || ch.text || ch.summary || "";
+    const stage = ch.stage ? ` · ${ch.stage}` : "";
+    const bodyHtml = getChapterBodyHtml(ch);
 
     appEl.innerHTML = `
       <article class="chapter-card">
-        <div class="cover-badge">Capítulo ${num} de ${chapters.length}</div>
+        <div class="cover-badge">Capítulo ${num} de ${chapters.length}${escapeHtml(stage)}</div>
         <h2>${escapeHtml(title)}</h2>
-        <div class="chapter-body">${escapeHtml(body)}</div>
+        <div class="chapter-body">${bodyHtml}</div>
         <div class="chapter-nav">
           <button id="prevChapter" class="btn btn-dark" type="button" ${safeIndex === 0 ? "disabled" : ""}>Anterior</button>
           <button id="backIndex" class="btn btn-wine" type="button">Índice</button>
@@ -78,18 +107,21 @@
       .map((ch, idx) => ({ ch, idx }))
       .filter(({ ch, idx }) => {
         if (!q) return true;
-        const haystack = `${idx + 1} ${ch.title || ""} ${ch.summary || ""} ${ch.content || ""}`.toLowerCase();
+        const pText = Array.isArray(ch.paragraphs) ? ch.paragraphs.join(" ") : "";
+        const haystack = `${ch.num || idx + 1} ${ch.stage || ""} ${ch.title || ""} ${pText}`.toLowerCase();
         return haystack.includes(q);
       });
 
     const itemsHtml = filtered
       .map(({ ch, idx }) => {
-        const num = ch.number || idx + 1;
+        const num = ch.num || ch.number || idx + 1;
         const title = ch.title || `Capítulo ${num}`;
+        const stage = ch.stage ? `<small class="chapter-stage">${escapeHtml(ch.stage)}</small>` : "";
         return `
           <button class="chapter-item" type="button" data-idx="${idx}">
             <strong>Capítulo ${num}</strong>
             <span>${escapeHtml(title)}</span>
+            ${stage}
           </button>
         `;
       })
@@ -111,14 +143,6 @@
         renderChapter(idx);
       });
     });
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   btnCover?.addEventListener("click", renderCover);
