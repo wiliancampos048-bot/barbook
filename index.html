@@ -150,10 +150,6 @@
       background: var(--panel-2); border-left: 4px solid var(--gold);
       border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.9rem;
     }
-    .warn-box {
-      background: rgba(125, 32, 54, 0.34); border: 1px solid var(--wine-bright);
-      border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.86rem; color: var(--gold-soft);
-    }
 
     .see-also { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -214,7 +210,7 @@
   <div id="installBanner" class="install-banner">
     <div>
       <strong style="color:var(--gold-soft);">Instala Códice del Bartender en tu móvil</strong>
-      <div style="font-size:0.83rem;color:var(--muted);">Funciona sin conexión en Android y iOS. Para APK nativo usa este paquete con PWABuilder o Capacitor.</div>
+      <div style="font-size:0.83rem;color:var(--muted);">Funciona sin conexión en Android y iOS desde tu pantalla principal.</div>
     </div>
     <button class="btn btn-gold" type="button" onclick="installApp()">Instalar ahora</button>
   </div>
@@ -247,17 +243,13 @@
         <button class="stage-btn" type="button" onclick="openArticle(26)"><strong>Etapa 5 (Cap. 27–38)</strong>Clásicos, aperitivos, lácteos y calientes.</button>
         <button class="stage-btn" type="button" onclick="openArticle(38)"><strong>Etapa 6 (Cap. 39–42)</strong>Cocktails, especialidades y cierre de carta.</button>
       </div>
-
-      <div class="meta-note">
-        <strong>Criterio de fuentes:</strong> textos antiguos como referencia; medidas pendientes de verificar en fotos (especialmente <code>1002231334.jpg</code>).
-      </div>
     </aside>
   </div>
 
   <script>
     window.onerror = function (msg) {
       const box = document.getElementById("viewContainer");
-      if (box) box.innerHTML = `<div class="warn-box">Error de script: ${msg}</div>`;
+      if (box) box.innerHTML = `<div class="fact-box">No se pudo cargar el capítulo: ${msg}</div>`;
     };
 
     let deferredPrompt = null;
@@ -287,10 +279,10 @@
     }
 
     const ARTICLES = [
-      { id: "formacion-bartender-integral", category: "Etapa 1 · Vocación y Rol", title: "Formación a Bartender Integral", fact: "Códice del Bartender · Nueva generación de bartenders y mesoneros.", summary: "Un bartender integral no solo domina la barra, también domina el salón como mesonero. En primera persona te guío desde cero para moverte con autoridad detrás del mostrador y entre mesas.", bullets: ["Atención técnica y hospitalidad real en piso.", "Separación clara entre INCES y Emprendimiento Willian Campos."], seeAlso: [1, 2, 3] },
+      { id: "formacion-bartender-integral", category: "Etapa 1 · Vocación y Rol", title: "Formación a Bartender Integral", fact: "Códice del Bartender · Nueva generación de bartenders y mesoneros.", summary: "Un bartender integral no solo domina la barra, también domina el salón como mesonero. En primera persona te guío desde cero para moverte con autoridad detrás del mostrador y entre mesas.", bullets: ["Atención técnica y hospitalidad real en piso.", "Mi sello en formación y gestión en Los Cócteles de Willian."], seeAlso: [1, 2, 3] },
       { id: "el-bar-americano", category: "Etapa 1 · Cultura del Oficio", title: "El bar americano", fact: "Origen y orden operativo.", summary: "Antes de mezclar, entiendes la historia del bar y cómo hoy la aplico con estaciones limpias y cero improvisación.", bullets: ["Orden de barra para turnos rápidos.", "Respeto por el cliente."], seeAlso: [0, 2, 3] },
       { id: "servicio-de-comedor-y-maridaje", category: "Etapa 1 · Dominio del Salón", title: "Servicio de comedor y maridaje", fact: "Tu primera cancha práctica.", summary: "Saludar por su nombre, agua de cortesía, señales de cubiertos (incluida la cruz para espera) y maridaje con cortes y parrilla.", bullets: ["Sin adulaje ni prejuicios por vestimenta.", "Coordinación salón-cocina-barra."], seeAlso: [0, 1, 3] },
-      { id: "cristaleria-y-utensilios", category: "Etapa 2 · Herramientas y Copas", title: "Cristalería y utensilios del bar", fact: "Láminas 1–27.", warning: "1002231334.jpg salió desenfocada; re-captura recomendada.", summary: "Reconocer copas, goteros, exprimidores y medidores antes de servir.", bullets: ["Sujetar por tallo o base.", "Enfriar cristalería cuando aplique."], seeAlso: [2, 4, 5] },
+      { id: "cristaleria-y-utensilios", category: "Etapa 2 · Herramientas y Copas", title: "Cristalería y utensilios del bar", fact: "Láminas 1–27.", summary: "Reconocer copas, goteros, exprimidores y medidores antes de servir.", bullets: ["Sujetar por tallo o base.", "Enfriar cristalería cuando aplique."], seeAlso: [2, 4, 5] },
       { id: "la-coctelera", category: "Etapa 2 · Mecánica de Barra", title: "La coctelera", fact: "Coctelera de 3 piezas.", summary: "Ajuste, postura y agitado firme para cítricos, jarabes, huevos o cremas.", bullets: ["Verificar cubre-boca.", "Limpiar sin golpear."], seeAlso: [3, 5, 6] },
       { id: "vaso-mezclador", category: "Etapa 2 · Mecánica de Barra", title: "Vaso mezclador", fact: "Refrescado limpio.", summary: "Claridad y control de dilución para tragos removidos.", bullets: ["No batir gaseosas en coctelera.", "Colado preciso."], seeAlso: [3, 4, 6] },
       { id: "escala-de-densidades", category: "Etapa 2 · Ciencia Básica", title: "Escala de densidades y capas", fact: "Peso de líquidos.", summary: "Base para entender el armado y las capas en copa.", bullets: ["De mayor a menor densidad.", "Vertido suave."], seeAlso: [5, 36] },
@@ -315,4 +307,7 @@
       { id: "las-combinaciones", category: "Etapa 4 · Aperitivos", title: "Las combinaciones", fact: "Vermuts de salón.", summary: "Aperitivos clásicos antes de cenar.", bullets: ["Hielo firme."], seeAlso: [2, 24, 26] },
       { id: "ginebras-compuestas", category: "Etapa 4 · Botánicos", title: "Las ginebras compuestas", fact: "Perfil botánico.", summary: "Acompañar la ginebra sin opacar su aroma.", bullets: ["Coherencia en copa."], seeAlso: [25, 27] },
       { id: "las-palomitas", category: "Etapa 5 · Aperitivos", title: "Las palomitas", fact: "Anisados y frío.", summary: "Reacción sensorial con agua bien fría.", bullets: ["Temperatura clave."], seeAlso: [26, 28] },
-      { id: "los-pick-me-up", category: "Etapa 5 · Ritmo", title: "Los pick-me-up", fact: "Fórmulas cortas.", summary: "Contraste rápido tras comidas intensas.", bullets: ["Copa fría."], seeAlso: [27, 29]
+      { id: "los-pick-me-up", category: "Etapa 5 · Ritmo", title: "Los pick-me-up", fact: "Fórmulas cortas.", summary: "Contraste rápido tras comidas intensas.", bullets: ["Copa fría."], seeAlso: [27, 29] },
+      { id: "los-flips", category: "Etapa 5 · Emulsiones", title: "Los flips", fact: "Textura sedosa.", summary: "Higiene y doble colado en coctelera.", bullets: ["Sin grumos."], seeAlso: [17, 28, 30] },
+      { id: "los-egg-noggs", category: "Etapa 5 · Lácteos", title: "Los egg-noggs", fact: "Fríos o calientes.", summary: "Frescura estricta y especias recién ralladas.", bullets: ["Cadena de frío."], seeAlso: [29, 31] },
+      { id: "los-puff", category: "Etapa 5 · Lácteos", title: "Los puff", fact: "Leche
