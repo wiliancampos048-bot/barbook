@@ -1,326 +1,567 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#160a0e">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="BarBook">
-    <title>Enciclopedia Virtual de Formación a Bartender Integrales</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-            background-color: #0f0f12;
-            color: #f4f4f5;
-        }
-        .luxury-card {
-            background: linear-gradient(155deg, #1b1b22 0%, #141419 100%);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-        }
-        .gold-btn {
-            background: linear-gradient(135deg, #f0c850 0%, #d4af37 55%, #b39024 100%);
-            color: #0f0f12;
-        }
-        .tab-btn.active {
-            background: linear-gradient(135deg, #f0c850 0%, #d4af37 55%, #b39024 100%);
-            color: #0f0f12;
-            border-color: transparent;
-        }
-        .book-cover {
-            position: relative;
-            background: linear-gradient(145deg, #2b1119 0%, #160a0e 100%);
-            border: 2px solid #d4af37;
-            border-radius: 6px 20px 20px 6px;
-            box-shadow:
-                -10px 0 0 #0a0507,
-                -12px 0 0 #b39024,
-                0 24px 50px rgba(0, 0, 0, 0.75);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BarBook Encarta · Los Cócteles de Willian</title>
+  <style>
+    :root {
+      --bg: #0c0a0b;
+      --panel: #151113;
+      --panel-2: #1d1619;
+      --wine: #5c1626;
+      --wine-bright: #7d2036;
+      --gold: #d4af37;
+      --gold-soft: #f0d77d;
+      --text: #f5f1eb;
+      --muted: #b9afa5;
+      --border: rgba(212, 175, 55, 0.24);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, rgba(92, 22, 38, 0.35), var(--bg) 52%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: var(--gold-soft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Barra superior estilo Encarta */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(16, 12, 14, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--wine-bright), var(--wine));
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--gold-soft);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-weight: 700; font-size: 1rem; color: var(--gold-soft); }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--gold); }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: #140f06;
+      border-color: var(--gold);
+    }
+
+    /* Layout Encarta: 3 zonas */
+    .shell {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 290px;
+      gap: 16px;
+      max-width: 1380px;
+      margin: 16px auto;
+      padding: 0 16px 40px;
+    }
+
+    .sidebar, .inspector, .main-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .sidebar, .inspector {
+      padding: 14px;
+      align-self: start;
+      position: sticky;
+      top: 76px;
+    }
+
+    .sec-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 4px 0 10px;
+      font-weight: 700;
+    }
+
+    .nav-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-btn:hover { background: var(--panel-2); border-color: var(--border); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(125, 32, 54, 0.55), rgba(212, 175, 55, 0.14));
+      border-color: var(--gold);
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+
+    .main-card { padding: 22px; min-height: 70vh; }
+
+    /* Portada */
+    .hero {
+      background: linear-gradient(135deg, rgba(92, 22, 38, 0.72), rgba(21, 17, 19, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 3vw, 2.1rem); color: var(--gold-soft); }
+    .hero p { margin: 0 0 14px; color: var(--text); max-width: 70ch; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .topic-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .topic-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--gold-soft); }
+    .topic-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* Artículo Encarta */
+    .breadcrumb { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .article-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .article-head h2 { margin: 0; font-size: 1.55rem; color: var(--gold-soft); }
+    .counter { font-size: 0.85rem; color: var(--muted); }
+
+    .fact-box {
+      background: var(--panel-2);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .article-body p { margin: 0 0 12px; }
+    .article-body ul { margin: 8px 0 16px 20px; }
+    .article-body li { margin-bottom: 6px; }
+
+    .see-also {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--gold-soft);
+    }
+    .chip:hover { border-color: var(--gold); }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Inspector derecho: Calculadora ABV + Ficha institucional */
+    .calc-group { display: grid; gap: 8px; margin-bottom: 12px; }
+    .calc-group label { font-size: 0.8rem; color: var(--muted); }
+    .calc-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .abv-result {
+      background: rgba(92, 22, 38, 0.45);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .meta-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .search-results {
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    @media (max-width: 1040px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar, .inspector { position: static; }
+    }
+  </style>
 </head>
-<body class="min-h-screen antialiased">
-    <!-- PORTADA TIPO LIBRO -->
-    <section id="coverScreen" class="min-h-screen flex items-center justify-center p-5">
-        <div class="book-cover w-full max-w-sm p-7 text-center space-y-6">
-            <div class="w-16 h-16 mx-auto rounded-full border-2 border-[#f0c850] bg-[#12070b] flex items-center justify-center text-2xl">
-                📖
-            </div>
-            <div class="h-px w-24 mx-auto bg-gradient-to-r from-transparent via-[#f0c850] to-transparent"></div>
-            <div class="space-y-2">
-                <p class="text-[11px] uppercase tracking-[0.22em] text-[#f0c850] font-bold">Edición Digital</p>
-                <h1 class="text-2xl font-extrabold text-white leading-snug">
-                    Enciclopedia Virtual de Formación a Bartender Integrales
-                </h1>
-                <p class="text-sm text-[#f7de8a] font-semibold pt-2">Autor: Willian Campos</p>
-            </div>
-            <div class="h-px w-24 mx-auto bg-gradient-to-r from-transparent via-[#f0c850] to-transparent"></div>
-            <button id="openBookBtn" type="button" class="w-full gold-btn py-3.5 rounded-xl text-sm font-extrabold tracking-wide shadow-lg active:scale-[0.99] transition">
-                ABRIR ENCICLOPEDIA
-            </button>
-        </div>
-    </section>
-
-    <!-- APLICACIÓN PRINCIPAL (OCULTA HASTA ABRIR) -->
-    <div id="appShell" class="hidden min-h-screen flex flex-col">
-        <!-- Encabezado -->
-        <header class="sticky top-0 z-30 bg-[#0f0f12]/95 border-b border-[#d4af37]/25 px-4 py-3">
-            <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                    <p class="text-xs font-extrabold text-[#f0c850] uppercase tracking-wider truncate">BarBook · Willian Campos</p>
-                    <p class="text-sm font-bold text-white truncate">Enciclopedia de Formación a Bartender Integrales</p>
-                </div>
-                <button id="backCoverBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#1c1c23] border border-[#d4af37]/40 text-xs font-bold text-[#f7de8a] shrink-0">
-                    Portada
-                </button>
-            </div>
-        </header>
-
-        <!-- Navegación de secciones -->
-        <nav class="bg-[#141419] border-b border-zinc-800 px-3 py-2 overflow-x-auto">
-            <div class="max-w-3xl mx-auto flex gap-1.5">
-                <button type="button" data-tab="encyclopedia" class="tab-btn active px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 shrink-0">Enciclopedia</button>
-                <button type="button" data-tab="recipes" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 shrink-0">Recetario</button>
-                <button type="button" data-tab="bar" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 shrink-0">Servicio de bar</button>
-                <button type="button" data-tab="dining" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 shrink-0">Servicio de comedor</button>
-                <button type="button" data-tab="calc" class="tab-btn px-3 py-2 rounded-xl text-xs font-bold border border-zinc-700 text-zinc-200 shrink-0">Calculadora</button>
-            </div>
-        </nav>
-
-        <!-- Contenido -->
-        <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-4">
-            <!-- SECCIÓN 1: ENCICLOPEDIA -->
-            <section id="tab-encyclopedia" class="space-y-4">
-                <div class="luxury-card rounded-2xl p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-base font-extrabold text-[#f0c850]">Índice de Capítulos</h2>
-                        <span id="chapterCounter" class="text-xs font-bold text-zinc-300 bg-[#0f0f12] px-2.5 py-1 rounded-lg border border-zinc-700">1 / 5</span>
-                    </div>
-                    <input id="chapterSearch" type="search" placeholder="Buscar tema (ej. hielo, ABV, dilución, parrilla)..." class="w-full bg-[#0f0f12] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#f0c850]">
-                    <div id="chapterList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                </div>
-
-                <article id="chapterReader" class="luxury-card rounded-2xl p-5 space-y-3 text-sm leading-relaxed text-zinc-200"></article>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <button id="prevChapterBtn" type="button" class="py-3 rounded-xl bg-[#1c1c23] border border-zinc-700 text-xs font-bold text-white disabled:opacity-40">← Capítulo anterior</button>
-                    <button id="nextChapterBtn" type="button" class="gold-btn py-3 rounded-xl text-xs font-extrabold disabled:opacity-40">Siguiente capítulo →</button>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 2: RECETARIO -->
-            <section id="tab-recipes" class="hidden space-y-3">
-                <div class="luxury-card rounded-2xl p-4 space-y-3">
-                    <h2 class="text-base font-extrabold text-[#f0c850]">Recetario Base de Barra</h2>
-                    <div id="recipesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 3: SERVICIO DE BAR -->
-            <section id="tab-bar" class="hidden space-y-3">
-                <div class="luxury-card rounded-2xl p-4 space-y-2.5 text-sm text-zinc-200">
-                    <h2 class="text-base font-extrabold text-[#f0c850]">Protocolo de Servicio de Bar</h2>
-                    <p><strong class="text-white">1. Mise en place:</strong> estaciones seca y húmeda separadas, cristalería fría y frutas/hierbas listas.</p>
-                    <p><strong class="text-white">2. Hielo y dilución:</strong> cubos densos para <em>old fashioned</em> y <em>rocks</em>; agitado firme de 10–12 s en <em>sours</em>.</p>
-                    <p><strong class="text-white">3. Ritmo y cobro:</strong> agua visible en barra, copas limpias por el tallo/base y cierre ordenado.</p>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 4: SERVICIO DE COMEDOR -->
-            <section id="tab-dining" class="hidden space-y-3">
-                <div class="luxury-card rounded-2xl p-4 space-y-2.5 text-sm text-zinc-200">
-                    <h2 class="text-base font-extrabold text-[#f0c850]">Servicio de Comedor y Maridaje</h2>
-                    <p><strong class="text-white">1. Bienvenida:</strong> aperitivos secos o burbujeantes para abrir el apetito.</p>
-                    <p><strong class="text-white">2. Cortes y parrilla:</strong> tintos estructurados, <em>highballs</em> cítricos o <em>old fashioned</em> ahumados.</p>
-                    <p><strong class="text-white">3. Sobremesa:</strong> digestivos, cafés de especialidad y opciones 0% alcohol.</p>
-                </div>
-            </section>
-
-            <!-- SECCIÓN 5: CALCULADORA -->
-            <section id="tab-calc" class="hidden space-y-3">
-                <div class="luxury-card rounded-2xl p-4 space-y-3 text-sm">
-                    <h2 class="text-base font-extrabold text-[#f0c850]">Calculadora Rápida de ABV</h2>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">Volumen base (ml)</label>
-                            <input id="calcVol" type="number" value="60" min="1" class="w-full bg-[#0f0f12] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none">
-                        </div>
-                        <div>
-                            <label class="text-[11px] text-zinc-400 block mb-1">ABV base (%)</label>
-                            <input id="calcAbv" type="number" value="40" min="0" max="100" class="w-full bg-[#0f0f12] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="text-[11px] text-zinc-400 block mb-1">Mixer / agua / dilución (ml)</label>
-                        <input id="calcMixer" type="number" value="90" min="0" class="w-full bg-[#0f0f12] border border-zinc-700 rounded-xl px-3 py-2 text-white outline-none">
-                    </div>
-                    <button id="calcRunBtn" type="button" class="gold-btn w-full py-2.5 rounded-xl text-xs font-extrabold">Calcular ABV estimado</button>
-                    <p id="calcResult" class="text-sm font-extrabold text-[#f7de8a] bg-[#0f0f12] border border-[#d4af37]/30 rounded-xl p-3">ABV estimado: 16.0%</p>
-                </div>
-            </section>
-        </main>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="showCover()">
+      <div class="brand-badge">LCW</div>
+      <div>
+        <div class="brand-title">BarBook Encarta</div>
+        <div class="brand-sub">Los Cócteles de Willian · Edición Digital</div>
+      </div>
     </div>
 
-    <script>
-        const CHAPTERS = [
-            {
-                num: 'Capítulo 1',
-                title: 'Fundamentos de la Barra y Mise en Place',
-                summary: 'Orden, higiene, ergonomía y preparación previa.',
-                content: 'Una barra profesional empieza antes de abrir. Separa estación seca y húmeda, ordena destilados por familia, mantén pinzas dedicadas para hielo y garantiza un colchón térmico en climas cálidos.',
-                checklist: ['Estación seca y húmeda separadas', 'Cristalería fría y limpia', 'Hielo de reserva listo']
-            },
-            {
-                num: 'Capítulo 2',
-                title: 'Química del Hielo, Dilución y ABV',
-                summary: 'Cálculo de graduación alcohólica y control de agua.',
-                content: 'El ABV final de una mezcla se calcula sumando (ml × ABV%) de cada ingrediente y dividiendo entre el volumen total. El hielo aporta frío y dilución; ajusta tiempos de shake y stir.',
-                checklist: ['Medir siempre en ml o oz exactos', 'Considerar deshielo en copa', 'Verificar densidad del hielo']
-            },
-            {
-                num: 'Capítulo 3',
-                title: 'Familias Clásicas de Coctelería',
-                summary: 'Sours, Highballs, Collins, Stirred y Tropicales.',
-                content: 'Dominar las familias clásicas permite improvisar con criterio: equilibra acidez, dulzor y graduación antes de añadir notas aromáticas o garnishes.',
-                checklist: ['Balance ácido/dulce probado', 'Copa acorde al perfil', 'Garnish fresco al momento']
-            },
-            {
-                num: 'Capítulo 4',
-                title: 'Mocktails y Coctelería 0% Alcohol',
-                summary: 'Infusiones, shrubs, amargos botánicos y textura.',
-                content: 'Un buen mocktail no es solo jugo con refresco: construye estructura con tés, infusiones, vinagres frutales (shrubs) y aromas cítricos.',
-                checklist: ['Base aromática sin exceso de azúcar', 'Acidez o amargor en balance', 'Misma presentación que un clásico']
-            },
-            {
-                num: 'Capítulo 5',
-                title: 'Eventos, Barras Móviles y Parrilla',
-                summary: 'Escalado de batch, hielo por invitado y coordinación.',
-                content: 'Para eventos, calcula margen extra de hielo, estandariza recetas en batch y sincroniza los tiempos de barra con la salida de cortes en parrilla.',
-                checklist: ['Batch etiquetado y refrigerado', 'Margen de hielo para el clima', 'Coordinación con cocina/parrilla']
-            }
-        ];
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Buscar en la enciclopedia (recetario, mise en place, ABV, parrilla...)" oninput="handleSearch()" />
+    </div>
 
-        const RECIPES = [
-            { name: 'Mojito Clásico', spec: '60 ml ron blanco · 25 ml lima · 15 ml almíbar · hierbabuena · soda' },
-            { name: 'Margarita', spec: '50 ml tequila · 25 ml licor de naranja · 25 ml lima · borde de sal' },
-            { name: 'Negroni', spec: '30 ml ginebra · 30 ml Campari · 30 ml vermut rojo · piel de naranja' },
-            { name: 'Whiskey Sour', spec: '60 ml bourbon · 25 ml limón · 20 ml almíbar · shake firme' }
-        ];
+    <div class="top-actions">
+      <button class="btn" onclick="showCover()">Portada</button>
+      <button class="btn btn-gold" onclick="openArticle(0)">Abrir Enciclopedia</button>
+    </div>
+  </header>
 
-        let activeChapterIdx = 0;
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sec-label">Índice de Capítulos</div>
+      <ul id="navList" class="nav-list"></ul>
+      <div class="meta-note">
+        <strong>Autor:</strong> Willian Campos<br />
+        <strong>Entidad:</strong> Emprendimiento Willian Campos<br />
+        <strong>RIF:</strong> J-50833687-9
+      </div>
+    </aside>
 
-        function openEncyclopedia() {
-            document.getElementById('coverScreen').classList.add('hidden');
-            document.getElementById('appShell').classList.remove('hidden');
-            renderChapterList();
-            renderChapter();
-        }
+    <main class="main-card">
+      <div id="searchResults" class="search-results"></div>
+      <div id="viewContainer"></div>
+    </main>
 
-        function showCover() {
-            document.getElementById('appShell').classList.add('hidden');
-            document.getElementById('coverScreen').classList.remove('hidden');
-        }
+    <aside class="inspector">
+      <div class="sec-label">Calculadora Rápida de ABV</div>
+      <div class="calc-group">
+        <label for="volBase">Volumen base (ml)</label>
+        <input id="volBase" type="number" value="60" min="0" step="5" />
+      </div>
+      <div class="calc-group">
+        <label for="abvBase">ABV base (%)</label>
+        <input id="abvBase" type="number" value="40" min="0" max="100" step="0.5" />
+      </div>
+      <div class="calc-group">
+        <label for="mixerVol">Mixer / agua / dilución (ml)</label>
+        <input id="mixerVol" type="number" value="90" min="0" step="5" />
+      </div>
+      <button class="btn btn-gold" style="width:100%; margin-bottom:10px;" onclick="calcABV()">Calcular ABV estimado</button>
+      <div id="abvOutput" class="abv-result">ABV estimado: 16.0%</div>
 
-        function setChapter(idx) {
-            activeChapterIdx = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
-            renderChapterList();
-            renderChapter();
-        }
+      <div class="meta-note">
+        <strong>Listo para OCR:</strong> cada nuevo capítulo extraído de tus fotos se añade al arreglo <code>ARTICLES</code> con sus enlaces de <em>Ver también</em>.
+      </div>
+    </aside>
+  </div>
 
-        function renderChapterList() {
-            const q = (document.getElementById('chapterSearch').value || '').trim().toLowerCase();
-            const list = document.getElementById('chapterList');
-            const items = CHAPTERS
-                .map((ch, idx) => ({ ch, idx }))
-                .filter(({ ch }) => !q || `${ch.num} ${ch.title} ${ch.summary} ${ch.content}`.toLowerCase().includes(q));
+  <script>
+    const ARTICLES = [
+      {
+        id: "enciclopedia",
+        category: "Formación Base",
+        title: "Enciclopedia Virtual de Formación a Bartender Integrales",
+        fact: "Tomo 1 · Marco conceptual, ética de barra y estructura de estudio para cohortes y capacitación hotelera.",
+        summary: "Introducción general al programa formativo de Los Cócteles de Willian, orientado a dominar técnica, criterio sensorial, velocidad operativa y atención profesional.",
+        bullets: [
+          "Diferencia operativa entre atención servicial y hospitalidad técnica.",
+          "Estandarización de recetas en onzas y mililitros.",
+          "Preparación para anexar módulos extraídos de material fotográfico y manuales."
+        ],
+        seeAlso: [1, 2, 3, 4]
+      },
+      {
+        id: "recetario",
+        category: "Recetario",
+        title: "Recetario Base de Barra",
+        fact: "Tomo 2 · Clásicos, perfiles aromáticos, balance ácido-dulce y plantillas de expansión.",
+        summary: "Núcleo de fórmulas fundamentales de barra. Diseñado para ir incorporando fichas de autor, proporciones exactas, cristalería y notas de ejecución.",
+        bullets: [
+          "Clasificación por familia: refrescantes, construidos, batidos, removidos y cremosos.",
+          "Control de dilución y temperatura de servicio.",
+          "Espacio reservado para nuevas recetas digitalizadas desde tus fotos."
+        ],
+        seeAlso: [0, 2, 4]
+      },
+      {
+        id: "servicio-bar",
+        category: "Operación",
+        title: "Protocolo de Servicio de Bar",
+        fact: "Tomo 3 · Estaciones, hielo, ritmo de turno y cierre de barra.",
+        summary: "Procedimientos de piso para mantener precisión y fluidez durante picos de demanda.",
+        bullets: [
+          "<strong>Mise en place:</strong> estaciones seca y húmeda separadas, cristalería fría y frutas/hierbas listas.",
+          "<strong>Hielo y dilución:</strong> cubos densos para <em>old fashioned</em> y <em>rocks</em>; agitado firme de 10–12 s en <em>sours</em>.",
+          "<strong>Ritmo y cobro:</strong> agua visible en barra, copas limpias por el tallo/base y cierre ordenado."
+        ],
+        seeAlso: [0, 1, 3, 4]
+      },
+      {
+        id: "servicio-comedor",
+        category: "Hospitalidad",
+        title: "Servicio de Comedor y Maridaje",
+        fact: "Tomo 4 · Secuencia de mesa, cortes, parrilla y sobremesa.",
+        summary: "Coordinación entre barra y salón para acompañar cada tiempo del menú sin saturar el paladar.",
+        bullets: [
+          "<strong>Bienvenida:</strong> aperitivos secos o burbujeantes para abrir el apetito.",
+          "<strong>Cortes y parrilla:</strong> tintos estructurados, <em>highballs</em> cítricos o <em>old fashioned</em> ahumados.",
+          "<strong>Sobremesa:</strong> digestivos, cafés de especialidad y opciones 0% alcohol."
+        ],
+        seeAlso: [0, 2, 4]
+      },
+      {
+        id: "calculadora-abv",
+        category: "Ciencia y Control",
+        title: "Calculadora Rápida de ABV",
+        fact: "Tomo 5 · Estimación de graduación final tras mezcla y dilución.",
+        summary: "Herramienta de apoyo para calibrar cartas, aperitivos de baja graduación y opciones equilibradas para el cliente.",
+        bullets: [
+          "Fórmula base: (Volumen base × ABV base) / (Volumen base + Volumen de dilución/mixer).",
+          "Útil para diseñar mocktails rebajados, spritz y porciones responsables.",
+          "Usa el panel lateral derecho para probar valores en tiempo real."
+        ],
+        seeAlso: [1, 2, 3]
+      }
+    ];
 
-            list.innerHTML = '';
-            if (!items.length) {
-                const empty = document.createElement('p');
-                empty.className = 'text-xs text-zinc-400 col-span-2';
-                empty.textContent = 'No se encontraron capítulos.';
-                list.appendChild(empty);
-                return;
-            }
+    let currentIndex = null;
 
-            items.forEach(({ ch, idx }) => {
-                const active = idx === activeChapterIdx;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `text-left p-3 rounded-xl border transition ${active ? 'bg-[#2b1119] border-[#f0c850]' : 'bg-[#0f0f12] border-zinc-800 hover:border-[#d4af37]/50'}`;
-                btn.innerHTML = `
-                    <p class="text-[10px] font-extrabold uppercase text-[#f0c850]">${ch.num}</p>
-                    <p class="text-xs font-bold text-white mt-0.5">${ch.title}</p>
-                    <p class="text-[11px] text-zinc-400 mt-0.5">${ch.summary}</p>
-                `;
-                btn.addEventListener('click', () => setChapter(idx));
-                list.appendChild(btn);
-            });
-        }
+    function renderNav() {
+      const nav = document.getElementById("navList");
+      nav.innerHTML = ARTICLES.map((art, idx) => `
+        <li>
+          <button class="nav-btn ${currentIndex === idx ? "active" : ""}" onclick="openArticle(${idx})">
+            <span>${idx + 1}. ${art.title}</span>
+            <span>›</span>
+          </button>
+        </li>
+      `).join("");
+    }
 
-        function renderChapter() {
-            const ch = CHAPTERS[activeChapterIdx] || CHAPTERS[0];
-            document.getElementById('chapterCounter').textContent = `${activeChapterIdx + 1} / ${CHAPTERS.length}`;
-            const checks = (ch.checklist || []).map(item => `<li class="flex items-center gap-2 text-xs text-zinc-300"><span class="text-[#f0c850]">✓</span>${item}</li>`).join('');
-            document.getElementById('chapterReader').innerHTML = `
-                <p class="text-xs font-extrabold uppercase text-[#f0c850]">${ch.num}</p>
-                <h3 class="text-lg font-extrabold text-white">${ch.title}</h3>
-                <p>${ch.content}</p>
-                <ul class="pt-2 border-t border-zinc-800 space-y-1.5">${checks}</ul>
-            `;
-            document.getElementById('prevChapterBtn').disabled = activeChapterIdx <= 0;
-            document.getElementById('nextChapterBtn').disabled = activeChapterIdx >= CHAPTERS.length - 1;
-        }
+    function showCover() {
+      currentIndex = null;
+      renderNav();
+      document.getElementById("searchResults").style.display = "none";
+      document.getElementById("viewContainer").innerHTML = `
+        <section class="hero">
+          <div class="breadcrumb">BarBook · Portada Encarta</div>
+          <h1>Enciclopedia Virtual de Formación a Bartender Integrales</h1>
+          <p>Consulta interactiva por tomos, búsqueda instantánea y calculadora de ABV. Base lista para ampliar con los capítulos que iremos transcribiendo desde tus fotos.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="openArticle(0)">ABRIR ENCICLOPEDIA</button>
+            <button class="btn" onclick="openArticle(1)">Ir al Recetario</button>
+          </div>
+        </section>
 
-        function renderRecipes() {
-            document.getElementById('recipesList').innerHTML = RECIPES.map(r => `
-                <div class="p-3 rounded-xl bg-[#0f0f12] border border-zinc-800 space-y-1">
-                    <p class="font-extrabold text-[#f7de8a]">${r.name}</p>
-                    <p class="text-zinc-300">${r.spec}</p>
-                </div>
-            `).join('');
-        }
+        <div class="sec-label">Explorar Tomos Disponibles (${ARTICLES.length} / 5 base)</div>
+        <div class="grid-cards">
+          ${ARTICLES.map((art, i) => `
+            <div class="topic-card" onclick="openArticle(${i})">
+              <h3>${i + 1}. ${art.title}</h3>
+              <p>${art.summary}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
 
-        function switchTab(tabName) {
-            ['encyclopedia', 'recipes', 'bar', 'dining', 'calc'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
-            });
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.tab === tabName);
-            });
-        }
+    function openArticle(index) {
+      currentIndex = index;
+      renderNav();
+      const art = ARTICLES[index];
+      const prevBtn = index > 0
+        ? `<button class="btn" onclick="openArticle(${index - 1})">← Capítulo anterior</button>`
+        : `<button class="btn" disabled style="opacity:0.45;">← Capítulo anterior</button>`;
+      const nextBtn = index < ARTICLES.length - 1
+        ? `<button class="btn btn-gold" onclick="openArticle(${index + 1})">Siguiente capítulo →</button>`
+        : `<button class="btn" disabled style="opacity:0.45;">Siguiente capítulo →</button>`;
 
-        function calculateAbv() {
-            const vol = Math.max(0, parseFloat(document.getElementById('calcVol').value) || 0);
-            const abv = Math.max(0, parseFloat(document.getElementById('calcAbv').value) || 0);
-            const mixer = Math.max(0, parseFloat(document.getElementById('calcMixer').value) || 0);
-            const total = vol + mixer;
-            const result = total > 0 ? ((vol * abv) / total) : 0;
-            document.getElementById('calcResult').textContent = `ABV estimado: ${result.toFixed(1)}%`;
-        }
+      const seeAlsoHtml = (art.seeAlso || [])
+        .filter(i => ARTICLES[i])
+        .map(i => `<button class="chip" onclick="openArticle(${i})">${ARTICLES[i].title}</button>`)
+        .join("");
 
-        document.getElementById('openBookBtn').addEventListener('click', openEncyclopedia);
-        document.getElementById('backCoverBtn').addEventListener('click', showCover);
-        document.getElementById('prevChapterBtn').addEventListener('click', () => setChapter(activeChapterIdx - 1));
-        document.getElementById('nextChapterBtn').addEventListener('click', () => setChapter(activeChapterIdx + 1));
-        document.getElementById('chapterSearch').addEventListener('input', renderChapterList);
-        document.getElementById('calcRunBtn').addEventListener('click', calculateAbv);
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-        });
+      document.getElementById("viewContainer").innerHTML = `
+        <article>
+          <div class="breadcrumb">Enciclopedia &gt; ${art.category} &gt; ${art.title}</div>
+          <div class="article-head">
+            <h2>${art.title}</h2>
+            <div class="counter">${index + 1} / ${ARTICLES.length}</div>
+          </div>
 
-        try {
-            renderRecipes();
-            renderChapterList();
-            renderChapter();
-        } catch (err) {
-            console.error('Error al inicializar BarBook:', err);
-        }
-    </script>
+          <div class="fact-box"><strong>Ficha rápida:</strong> ${art.fact}</div>
+
+          <div class="article-body">
+            <p>${art.summary}</p>
+            <ul>${art.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          </div>
+
+          <div class="see-also">
+            <div class="sec-label">Ver también</div>
+            <div class="chips">${seeAlsoHtml}</div>
+          </div>
+
+          <div class="pager">
+            ${prevBtn}
+            ${nextBtn}
+          </div>
+        </article>
+      `;
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      if (!q) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      const matches = ARTICLES
+        .map((art, i) => ({ art, i }))
+        .filter(({ art }) =>
+          art.title.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q) ||
+          art.summary.toLowerCase().includes(q) ||
+          art.bullets.some(b => b.toLowerCase().includes(q))
+        );
+
+      box.style.display = "block";
+      if (!matches.length) {
+        box.innerHTML = `<div class="fact-box">Sin coincidencias para "<strong>${q}</strong>".</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="fact-box">
+          <strong>Resultados (${matches.length}):</strong>
+          <div class="chips">
+            ${matches.map(({ art, i }) => `<button class="chip" onclick="clearSearchAndOpen(${i})">${i + 1}. ${art.title}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function clearSearchAndOpen(index) {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchResults").style.display = "none";
+      openArticle(index);
+    }
+
+    function calcABV() {
+      const vol = Math.max(0, parseFloat(document.getElementById("volBase").value) || 0);
+      const abv = Math.max(0, Math.min(100, parseFloat(document.getElementById("abvBase").value) || 0));
+      const mixer = Math.max(0, parseFloat(document.getElementById("mixerVol").value) || 0);
+      const total = vol + mixer;
+      const est = total > 0 ? ((vol * abv) / total) : 0;
+      document.getElementById("abvOutput").textContent = `ABV estimado: ${est.toFixed(1)}%`;
+    }
+
+    showCover();
+    calcABV();
+  </script>
 </body>
 </html>
-```
